@@ -1,6 +1,6 @@
 # Neural Networks — Learning Progress (run 2)
 
-BK learning NN from the ground up (Karpathy Zero-to-Hero inspired).
+BK learning NN from the ground up. Spine: NNFS book (since 2026-10-21); run 2 opened Karpathy Zero-to-Hero inspired — autograd returns later.
 Format: strict mentor. Paper first, verbal answers required, files print own proof.
 Run 1 deleted 2026-10-01 by BK choice; earned habits carry over:
 labeled answers, loss≠slope, two-step format (sign→helps/hurts→increase/decrease),
@@ -33,59 +33,683 @@ rise/fall for losses, x is sacred, run-don't-remember.
    line → point (elimination finds the crossing); lesson7.py run-proven:
    244 hops, opener rows matched paper digit-for-digit, landing inside
    the stop rule's tolerance. NeuronInput dataclass — BK's own design.
-   8. Value class; 9. Autograd; 10. MLP
-11. (later) makemore arc  12. (later) attention, nanoGPT
+   8. [passed 2026-10-15] Value class + mechanism EARNED: one number in a
+   box, __add__/__mul__ as methods, box-in-box-out, NEW box out for the
+   chain; operator = trigger, method = worker — spoken after 8 rounds,
+   proven twice by his own runs (crash at line 11, misbehave −16).
+   9. Autograd; 10. MLP — SUPERSEDED 2026-10-21 (spine re-anchor below).
+SPINE CHANGE 2026-10-21: BK brought NNFS (Kinsley & Kukieła), 658pp,
+22ch, PDF at ~/Downloads/Neural Networks from Scratch in Python.pdf.
+His call, his words: basics first, then Karpathy's autograd — engine
+moves to NNFS-8.5 capstone AFTER book backprop owned; Value + L8
+mechanism stay load-bearing for the return (extend, never replace).
+Credits from L1-L8 applied; credits ≠ exemptions — every lesson
+gated: own-words recital → paper prediction → run pasted from HIS
+machine → exercises. Book lessons:
+ NNFS-1a Ch 2 part 1 (PDF pp. 22-36): multi-input neuron, dot
+ product, NumPy single-neuron check. CREDIT: scalar neuron (L1 =
+ the 1-input special case).
+ NNFS-1b Ch 2 part 2 (PDF pp. 26-54): layer of neurons, batches/
+ samples, matrix product, NumPy arrays. CREDIT: L7 batch-as-rows
+ (NOTE: book's batch = several samples of features — same word,
+ different axis; teach the distinction, don't hand it).
+ NNFS-2  Ch 3 (55-67): adding layers, shapes.
+ NNFS-3  Ch 4 (68-106): activation functions; why non-linearity.
+ NNFS-4  Ch 5 (107-126): CCE, one-hot, log-likelihood, accuracy.
+ CREDIT: squared error (L2/L7). NEW: classification loss.
+ NNFS-5  Ch 6 (127-134): optimization idea, random search. CREDIT:
+ BK's gradient steps are AHEAD of this chapter.
+ NNFS-6  Ch 7 (135-161): analytical derivatives. CREDIT: numerical
+ slope (L3), (2w−6)² expansion (day 2). BRIDGE: deeper chew lands
+ here (m + 2Δw + Δb → lr(x²+1)=1; BK derives, never handed).
+ NNFS-7  Ch 8 (162-175): gradients/partials, chain rule. CREDIT:
+ L6 law (slope_w carries x; slope_b never sees x).
+ NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
+ chain (a*b+c) is the on-ramp.
+ NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
+ lesson8.py's Value; operator-obeys-owner preview (day 7) lands here.
+ NNFS-9  Ch 10 (245-318): optimizers SGD→momentum→RMSProp→Adam, decay.
+ NNFS-10 Ch 11-13 (319-332): train/val/test.
+ NNFS-11 Ch 14-15 (333-385): L1/L2 regularization, dropout.
+ NNFS-12 Ch 16 (386-420): binary logistic regression (sigmoid, BCE).
+ NNFS-13 Ch 17 (421-472): regression. CREDIT: L7 is the embryo.
+ NNFS-14 Ch 18 (473-530): Model object.
+ NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
+ predict.
+ (later track, unchanged) makemore arc; attention, nanoGPT.
 
-## Resume point (next session — warm-up, then L8 Value class opens)
-BK owes at resume (in order):
-1. WARM-UP, self-fired, named items, ONE message (day 6's opener was
-   clean — keep that standard):
-   (a) The pinch sentence WHOLE, with coordinates: one truth → a line
-   of bottoms; two truths → a point: (4, −1).
-   (b) Batch loss defined: the average of squared misses over rows.
-   (c) The tolerance story, own words: why the landing (3.95678,
-   −0.93015) sits off (4, −1) — the stop rule fires at the FIRST spot
-   with batch loss <= 0.0005 (final rows 0.00070943 / 0.00027491 →
-   batch 0.00049217); it never demands zero.
-   (d) Order of operations, own words: 7−2×0 = __, and why.
-2. L8 OPENS — Value class (the micrograd arc begins): wrap ONE number
-   in a class; + and × as its methods; the math stays BK's, the class
-   just carries it. Paper first, files print own proof. Do not hand
-   the design — NeuronInput showed he can build wrappers himself.
-3. Deeper chew STILL OPEN (carried twice now): miss-after-hop =
-   m + 2Δw + Δb (m=−7, Δw=2.79996, Δb=1.39999) → why ~0? Let BK
-   derive; don't hand lr(x²+1)=1. Natural bridge into L9 autograd.
-MENTOR DISCIPLINE (day 6: mentor error ×1 — the floor-line question
-jumped a level: equations demanded before the concrete spot-checks
-that give them meaning; owned at the time and replaced with the
-spot-check table, which worked; log keeps score both sides). Rules
-earned day 6: order of operations — MULTIPLY first, subtract second
-(NEW family: 7−2×0 parsed (7−2)×0, fired "5" then "b=0"; killed by
-own rows); signed change cuts NEW − OLD (the "+2" was OLD−NEW — the
-day-2 division-direction rule, subtraction edition); a pasted row
-must be internally consistent — square the miss yourself (caught a
-mutated digit inside a run paste: 0.000283… vs the file's own
-0.0002749…); never fire a number without checking it — recompute,
-don't recall (mutation spiral (4,−1)→(3,−4)→(3,−1) died on a full
-chain rebuild); prediction BEFORE run, gates closed in order
-("Are we good?" asked before gates — held); verdict sentences carry
-their numbers, never a bare "yes". Standing rules all carry: labels,
-full-width, like-with-like, paste the run claim nothing, honest
-flag → teach → rebuild (fired 3× day 6, all landed).
-Watch list (day 6 + carry): SILENT SKIPS are the top cost now —
-batch loss skipped 3×, prediction demanded 6×, verdict dripped in
-fragments, coordinates dropped from the seal; keep the bill format,
-call skips by name, demand the whole package. Mutation seen in TWO
-places now — recalled numbers (fix: chain rebuild) and pasted runs
-(fix: square the miss, cross-check pairs). Order-of-operations
-family — watch it in paper rows too. Phrase-echo answered "where"
-with the stop rule ("when" for "where"). Label swaps: miss values in
-predict columns; "loss and bias" for position slots (w and b). Old
-carries: the drip, sign drops, division direction, unlabeled bare
-numbers, verdict-without-rows, question-word echo, "Fixed" = checked
-against the file.
+## Resume point (next session — 2026-11-03 close: 1b ONE ITEM SHORT; NNFS-2 opened)
+
+RESUME HERE (written 2026-11-03, supersedes the 1b "REMAINING" and
+"TOMORROW'S OPENER" lines below):
+1. PACE VERDICT first. Nothing banked Oct 23 → Nov 3 except today's
+   1b work; Nov 3 milestone (4-7 done) MISSED. Realistic finish
+   ~Nov 30 at 5-6 sessions/wk (Nov 15 pact no longer holds — stated
+   to BK Oct 30 and Nov 3).
+2. RE-TESTS, cold, one at a time, before anything new:
+   a. Law 2 (bias): "once, and only after the dot product / weighted
+      sum is complete" — "where" half failed 3× (Oct 23, Oct 30
+      formula w*x+b, Nov 3 "after the weights are calculated").
+   b. Law 3 (own weight per input): needs "each input's influence
+      adjusted INDEPENDENTLY" — Nov 3 answer "might not work" (no
+      mechanism). Re-taught with inputs [1,10] + one shared w.
+   c. Law 4 (float tail): base 2 + 0.1 repeats forever like 1/3 in
+      base 10 + 64 bits → nearest cut → tail = leftover + NOT a bug
+      (representation). Nov 3 skipped the bug half + never tied 1/3
+      to 0.1.
+   d. 1b CLOSING ITEM — error reading: no-.T landmine said
+      "size 3 is different from 4" with samples (3,4), weights (3,4).
+      Correct: 4 = samples' COLUMNS (features); 3 = weights' ROWS
+      (neurons); product compares first's columns vs second's rows.
+      Nov 3 answer reversed ("inputs is 3, weights is 4"), then
+      restated shapes without answering. PASS → 1b BANKS COMPLETE.
+   e. NNFS-2 check: 3 samples, layer 1 has 7 neurons → layer-1
+      output shape (3×7) and weights2 row width (7). Nov 3: "3×3",
+      part 2 skipped.
+3. NNFS-2 (Ch 3, pp. 55-67) continues: law = weights2 row width =
+   layer 1's NEURON count (sample count never enters). Then paper
+   prediction of layer 2 row 1, neuron 1 ([4.8,1.21,2.385]·
+   [0.1,-0.14,0.5] − 1 = 0.5031 — book p. 57; don't hand), then
+   build: two Layers chained in nnfs_lesson3.py (or new file),
+   labeled prints, witness, run pasted. Book data: weights2
+   [[0.1,-0.14,0.5],[-0.5,0.12,-0.33],[-0.44,0.73,-0.13]], biases2
+   [-1,2,-0.5].
+WATCH: SKIPPED HALVES = top cost Nov 3 (6+ multi-part questions
+answered half; templates with blanks landed them). Late-session
+guessing ("sample size", "5×5", "3×3") → stop earlier, not later.
+
+CAMPAIGN PACT (2026-10-21): BK commits — book complete by
+MID-NOVEMBER (target Nov 15). 16 units in ~25 days → near-daily
+sessions (5-6/wk, ~1 unit/calendar day; mountains 8/8.5/9 keep
+their 2-3 sessions). EVERY SESSION OPENS WITH A PACE VERDICT:
+units banked vs. the milestone line, ahead/on/behind in plain
+numbers, what today's session owes. Milestone line: Oct 27 →
+1b+2+3 done; Nov 3 → 4+5+6+7 done (credits make 5 fast); Nov 10 →
+8+8.5 done (mountain week); Nov 15 → 9 + 10-15 done. Honest
+caveat stated up front: if the mountain overruns, finish lands
+Nov 17-18 — say so the week it happens. Pace is bought from
+BUREAUCRACY (shorter warm-ups, no drip rounds, packages whole,
+paste-first — his earned habits), NEVER from the gate standard;
+if behind → compress logistics, not understanding. First pace
+verdict due at next session (window Oct 22-25: warm-up + opener
+grades + 1b in flight).
+
+NNFS-1a PASSED 2026-10-21 (day 8, ~45 rounds — the hardest-fought
+gate of the run). FULL INVENTORY BANKED: predictions P1-P5 5/5
+paper-first (2.3/4.8/20/4.3/11.5); E1-E4 runs pasted + correct
+(E3 flip confrontation WON — paper 6.7 vs run 6.699999999999999,
+code flip = paper flip [0.5,-0.8,0.6]; E4 swap proved the pairing
+law in his own numbers); E5 NumPy check pasted (np.dot(e2 weights,
+e2 inputs) + 2.0 → 4.8, machine-spoken, weights-first = book
+form); guard DOUBLE-proven (mismatch traceback mentor-verified —
+lines 13/60 + the <string> ghost-writer frame; hasattr True);
+version + speaker named (2.0.2, venv v3.9.6 — his own prompt line
+did it); class renamed Neuron (spoken after 6 carries, grep-clean);
+e5 honesty banked as (b) no-pairs-before-run (verification-not-
+prediction taught); float package COMPLETE (true number
+0.10000000000000009 pasted after the 0.99999 recall miss; base 2;
+repeats forever — the 1/3 twin; noise = representation not code,
+HIS inference from check_dot's tail-for-tail agreement); exam
+G1-G5 ALL banked (G1 "independently" — the last word of the gate,
+after the A/B walked teach; G2 INDEX spoken at last — "weight of
+index i, input of index i"; G3 vectors + identical length + pairs
+multiplied + products summed; G4 once, after; G5 one input, one
+weight — run-2 = the length-1 dot product, bridge tied by mentor).
+
+NNFS-1b OPENS — the LAYER (book Ch 2 part 2, PDF pp. 26-29 +
+37-54): 3 neurons eat the SAME inputs; weights become a MATRIX
+(list of 3 weight-vectors), biases a list of 3; output a list of
+3 (book: [4.8, 1.21, 2.385]); np.dot(weights, inputs) + biases =
+one line (p. 38); then batches/samples, matrix product, NumPy
+arrays. L7 credit fires at batches — same word, different axis
+(samples of features vs his (x, actual) rows); teach, don't hand.
+From here ORDER decides shape: weights first (p. 39) — habit
+already his from E5.
+
+STATUS: NNFS-1a PASSED; NNFS-1b FIRST HALF PASSED 2026-10-23
+(layer run [4.8, 1.21, 2.385]; output-as-list built unprompted;
+np.allclose witness after the check-dot False landmine fired;
+np.dot(weights, inputs) + biases one-liner pasted; "independently"
+restored after 4 asks + honest flag — G1 law home again).
+NNFS-1b SECOND HALF — OPENER COMPLETE 2026-10-23 (late): six
+hand-verifications SIX-FOR-SIX (sign family survived 22 signed
+products; one wire catch: S3N3's final subtraction fixed to
++0.026); shape clause banked (row per sample, column per neuron);
+AXIS LINE banked whole in his words: "my run-2 rows held one input
+and one actual; the book's rows hold features only and the target
+rides separately" (L7 credit landed — after weight→output→actual
+fishing + the honest no-guess flag + features anchored in his own
+inputs param); match verdict spoken; honest line spoken ("I ran it
+before predicting"); guard done right (def run() + __main__);
+renames + labels verified. MENTOR NOTE: routing question asked
+("you run my code and share output?") → refused per standing rule
+(your machine proves; mentor reading verifies).
+REMAINING FOR 1b COMPLETE: matrix product + NumPy arrays (book
+pp. 42-54). TOMORROW'S OPENER (paper first): read pp. 42-54 + the
+SHAPE PUZZLE: batch is 3×4, weights is 3×4 — a matrix product
+needs the first's columns to match the second's rows; what must
+happen to one of them? (Mentor: re-extract pp. 42-54 before the
+session — the transpose is the likely fight.) THEN: build → run →
+paste → 1b BANKS COMPLETE → weekend lesson 2, Monday lesson 3 —
+ON THE LINE. Session opens with: PACE VERDICT first, warm-up four
+laws short, shape-puzzle answer grades.
+
+Deeper chew STILL OPEN (carried 4×, SCHEDULED as the NNFS-6/7
+bridge): miss-after-hop = m + 2Δw + Δb (m=−7, Δw=2.79996,
+Δb=1.39999) → why ~0? Let BK derive; don't hand lr(x²+1)=1. The
+bridge is now concrete: w*x + b IS a Value chain.
+
+NEW RULES/LAWS EARNED IN NNFS-1a (all carry forward):
+- a paste NAMES its speaker (interpreter + env); a paste MATCHES
+  the file it claims to have run (a traceback is the file's echo —
+  the NeuronInput-after-rename catch).
+- claims get checked against the file, never trusted ("Fixed"
+  family; the B1 number-swap).
+- prediction vs verification: named by WHEN the answer became
+  visible — the e5 pairs were verification, honestly banked (b).
+- recompute don't recall: "0.99999" died against his own pasted
+  0.10000000000000009.
+- head vs machine: the float probe — the head says 0.1; ASK THE
+  MACHINE. "I think" is banned when the machine can speak.
+- labels carry their questions (G5-labeled-G4 slip; unlabeled
+  answers ungradeable; B3 = same law for prints).
+- the drip law re-proven: packages land whole; templates with
+  blanks are the tool that lands them.
+- honest exits taken are CREDITED (the impossible 3.0.2 →
+  transcription-error exit accepted, mystery closed by real paste).
+- exists (hasattr) and fires (traceback) are two different proofs;
+  a guard must be proven alive, not written and assumed.
+- dataclass __init__ is ghost-written from a string template (the
+  <string> frame); zip truncates silently — dot products REQUIRE
+  identical length, which his G3 named and his guard enforces.
+- floats: base-2 repeating fractions; nearest-cut storage; the
+  tails are the leftover; two agreeing recipes = code innocent.
+
+MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
+   ~3 rounds cost, owned in-thread; day 6's level-jump logged in its
+   entry). New rules earned day 7: an ERROR PASTED is a question
+   answered in one round; an error hidden doubles the debt (the
+   traceback round moved fastest of the session). Code you can't run
+   on your own machine isn't yours yet (typing.Self, dead line 1 on
+   his 3.9.6). Passed work is load-bearing — decoration breaks get
+   decoration fixes, NEVER demolition. The proof printer is BK's
+   machine — no routing runs to the mentor's Python ("you check
+   using python3.14" refused). Read the evidence's own words exactly
+   (TypeError operand order = left, right). The 4 was never the
+   lesson — the OWNER of the 4 is (rent = middle managers: his
+   methods called, int's coercion did the box-work; two-doors landmine
+   v.x=99 → print(v) 2 vs v.x 99 — a rented box can lie). Standing
+   rules all carry: labels, full-width, like-with-like, paste the run
+   claim nothing, honest flag → teach → rebuild (fired 3× day 7, all
+   landed), prediction BEFORE run (held at the summit), verdicts
+   carry their numbers, recompute don't recall, multiply-first
+   order-of-operations, pasted rows internally consistent (square the
+   miss), signed change NEW − OLD. Watch list (day 7):
+   CLAIMS-WITHOUT-PASTES = top cost — 5 claims (wrote lesson8 /
+   simplified version / "check now" ×2 / "Fixed") vs 3 pastes
+   (traceback, −16, 4); correlation named in-thread: pasted rounds
+   moved fastest. Keep the bill, name the count. The drip shrinks
+   packages (4 → 2 → 3 lines) — fill-in templates with blanks work
+   (the summit package landed WHOLE). Narration under pressure
+   degrades to god-interpreter ("it sees, it checks") — demand the
+   ACTORS by name; roleplay "be the + sign" cracked it. Warm-up fails
+   on SKIPS, not content. Old carries: sign drops (0 bites in 3
+   exposures day 7 — improving), division direction, unlabeled bare
+   numbers, question-word echo, label swaps, operand-order flip,
+   verdict-without-rows, "Fixed" = checked against the file, mutation
+   (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-11-03 (day 11, ~1h45): 1b NEARLY BANKED; NNFS-2 opened.
+    Pace: behind (11 days, 0 units since Oct 23; finish → ~Nov 30).
+    Warm-up 1/4: Law 1 pass (Oct 30); Law 2 not yet ×2 ("after the
+    weights are calculated" — weights aren't calculated); Law 3 not
+    yet (no mechanism); Law 4 not yet (bug half skipped, 1/3 not tied
+    to 0.1). Shape puzzle: "change neurons to 4" + "4×3" + "@/matmul"
+    → not yet; "I don't remember" ×2 on a LOOKUP → transpose TAUGHT
+    directly (.T, rows→columns, output = row per sample / column per
+    neuron). Then: weights.T written by hand 12/12 ✓; column 2 =
+    neuron 2 = row 2 of original ✓ (after 4 asks). Row-1 prediction:
+    neuron 1 4.8 ✓ (Oct 23 "1.1" slip FIXED — wrote 0.1); computed
+    sample 2 instead of sample 1 once (wrong cell); neuron 2 4.96 ✗
+    (2.5×(−0.5) written +2.5 — sign family) → fixed 1.21 ✓; neuron 3
+    2.385 ✓ but chain wrote "= 2.385 + 0.5 = 2.385". BUILD
+    nnfs_lesson3.py: one-liner inputs @ weights.T + bias, operand
+    order right; class named NeuralNetwork → "3 layers" ✗ → "MLP?" ✗
+    → Layer ✓; witness BEYOND spec (whole 3×3 np.allclose vs nested
+    loop of his own Neuron); RUN PASTED (venv 3.9.6): [[4.8,1.21,
+    2.385],[8.9,−1.81,0.2],[1.41,1.051,0.026]], (3,3), True ✓;
+    LANDMINE PASTED (ValueError size 3 vs 4, traceback line matches
+    no-.T edit; .T restored ✓). P1/P2 effectively paper-first; P3 ran
+    before predicting → honest line given ✓. Error reading ✗ (reversed)
+    → 1b's last item, re-test. NNFS-2: Q1 (why weights2 rows = 3)
+    "I don't know" → pieces: one weight per input ✓; row count
+    skipped; "because sample size is 3" ✗; 5-sample probe → weights
+    changed to 5×3 ✗ (taught: samples add rows only; layer weights
+    fixed); 7-neuron check "3×3" ✗ → session stopped on guessing.
+    Naming nit open: predictions1/predictions → name by recipe.
+- 2026-10-30 (day 10, short, no /end-learning run — recorded Nov 3):
+    pace verdict (Nov 15 → ~Nov 26). Law 1 PASS ("index"). Law 2 NOT
+    YET ×2 ("only once" — where skipped; then "prediction = w*x + b"
+    — the 1-input formula, no law) → re-taught with [1,2]/[3,4]/b=5
+    (16 once-after vs 21 per-pair). Law 3 asked, unanswered (BK:
+    "I already shared about me, i want to start from the
+    foundations") → explained this IS the foundations path; session
+    ended there.
+- 2026-10-23 (day 9, campaign session 1): PACE VERDICT delivered
+    OPENER CLOSED (late night): axis line spoken whole + match
+    verdict spoken — after the session's hardest vocabulary fight
+    (weight → output → actual; samples → batch → features; 3× cut-
+    off at "rides"; honest no-guess flag honored; two-parallel-
+    structures teach landed it). Axis distinction now his in book
+    language. Day 9 totals: 1b first half banked + second-half
+    opener banked; honesty arc complete (costume caught → honest
+    line → fingerprint vouching); guard + renames + labels verified.
+    Tomorrow: matrix product + arrays → 1b BANKS COMPLETE (shape
+    puzzle as opener). ON THE LINE.
+    AXIS LINE: 2 of 3 blanks banked ✓ (actual; features). "The
+    target rides the PREDICTION" — wrong, taught concretely: the
+    prediction is what the MODEL makes, the target is what the DATA
+    brings; they MEET in the loss; TWO PARALLEL STRUCTURES shown
+    (batch [[features]] + targets [3,7,2] — each its own list; his
+    run-2 glued them in one row, the book keeps two structures).
+    Word given: SEPARATELY. Match verdict 3 asks deep. Two lines owed
+    → opener closes → tonight banks.
+    AXIS LINE: FIRST HALF BANKED ✓ ("one input and one actual" —
+    his L7 word home). HONEST FLAG on blank 2 ("not clear, don't want
+    to guess") — REFUSAL TO GUESS CREDITED (echo ≠ understanding; the
+    anti-parrot instinct is the discipline working). FEATURES anchored
+    in HIS OWN CODE: Neuron(inputs, weights, bias) — the inputs list
+    IS the row's content; inputs = his word, features = the book's
+    word, same four numbers; row = sample holding features, no truth
+    inside. Line demanded once more: "features only — and the target
+    rides ___" (separately). Match verdict still owed. TWO blanks →
+    opener closes → tonight banks → tomorrow matrix product takes
+    Ch 2 down.
+    AXIS LINE ATTEMPTS 2-3: "one input and one OUTPUT" (wrong side
+    of the loss — taught crisply: prediction was the output, ACTUAL
+    was the truth; loss lives between them; his rows held (x,
+    actual)); "hold BATCH only" (taught the container hierarchy
+    plainly: batch = all rows / sample = one row / features = the
+    numbers inside; the book's rows hold FEATURES); "the target
+    rides" CUT OFF 3rd time (separately = the last blank). Decision:
+    after 3 failed attempts at hour N of a marathon, vocabulary
+    TAUGHT directly (not the concept — the word-retrieval); line
+    demanded once more, whole, words anchored. Match verdict still
+    owed. Two lines → opener closes.
+    CLARIFYING FLAG ("what did you mean by run2?") → taught plainly:
+    run 2 = this campaign (started Oct 1; run 1 deleted by BK choice
+    Oct 1); L1-L8 mapped; L7 rows = (x, actual); 5-min read of
+    progress.md suggested (his own story should live in his head).
+    AXIS LINE ATTEMPT: "one input and one WEIGHT" — WRONG (the
+    second element was the ACTUAL/truth, named one message earlier);
+    "samples only" off (rows hold FEATURES); sentence CUT OFF at
+    "the target rides" (cut-off family again). Rewritten 3-blank line
+    issued. MATCH VERDICT ("all six vs machine: match") still not
+    said. Two lines owed, whole → opener closes.
+    S3N3 CORRECTED ✓ (0.026, sign seen: 1.451 bigger → positive)
+    — arithmetic story: SIX FOR SIX (one sign caught at the wire).
+    Ritual COMPRESSED with stated reason (all six values verified
+    matches; the comparison already happened): one closing verdict
+    line — "all six vs machine: match" — his to say. AXIS 4-BLANK
+    LINE = opener's last content item. Two lines owed → opener closes
+    → tonight banked → tomorrow: matrix product + arrays → 1b
+    BANKS COMPLETE.
+    S3N3 DELIVERED, FINAL-SUBTRACTION SIGN BIT: all five products
+    correct (incl. double negative 0.39 ✓), regrouping correct
+    (positives 1.451, negatives −1.425) — but 1.451 − 1.425 = +0.026
+    and he wrote −0.026 (magnitude right, sign flipped; which is
+    bigger? probe given — not handed). THE LESSON INSIDE: the
+    vs-machine ending ritual was skipped on this row and would have
+    caught the miss instantly (−0.026 vs 0.026 screams) — the ritual
+    exists to make HIS misses visible to HIM before shipping. Sign
+    family's tally: survived 22 signed products, bit the last
+    subtraction of the last row. OWED (one message): corrected final
+    step + S3N3 ending; the SIX endings (all rows, ritual); axis
+    4-blank line → opener closes → sleep → tomorrow matrix product
+    takes Ch 2 down.
+    FIVE OF SIX VERIFICATIONS DELIVERED — ALL FIVE CORRECT (S2N1
+    8.9 ✓; S2N2 −1.81 ✓ w/ the bitten pair's sign fixed (2×(−0.5) =
+    −1.0); S2N3 0.20 ✓; S3N1 1.41 ✓; S3N2 1.051 ✓ w/ double negative
+    0.4). FINGERPRINT VOUCHES FOR HIM: hand values CLEAN (−1.81) vs
+    machine noisy (−1.8099999999999996) — the same tails that
+    exposed the costume now prove real paper; hand-style regrouping
+    in intermediates (−4.55−0.26−1.0 = −5.81). Best arithmetic round
+    of the session ON the sign family's home ground. STILL OWED (3):
+    S3N3 (last double negative (−1.5)×(−0.26)); the six "vs machine:
+    match" endings (ritual demanded — comparison must say itself);
+    axis 4-blank line. Then opener CLOSES; tomorrow morning: matrix
+    product + arrays → 1b BANKS COMPLETE. On the line.
+    AXIS "SAME" HALF BANKED ✓ ("the batch is many samples at once,
+    each sample is a row of inputs" — word matches his own variable
+    now). DIFFERENT half: 4-blank line issued ("my run-2 rows held
+    one ___ and one ___; the book's rows hold ___ only — the target
+    rides ___"). SIX-VERIFICATION TEMPLATE ISSUED (full expressions
+    w/ signed pairs, machine values from HIS run, match/miss endings;
+    S2N2 marked as the one that bit him; sign warning: every row has
+    signed products — his family's hunting ground, one product at a
+    time). Pace: tonight = opener closes; tomorrow morning = matrix
+    product + arrays → 1b BANKS COMPLETE. On the line.
+    COLUMN WORD BANKED ✓ ("one column per neuron" — shape clause
+    complete: row per sample, column per neuron; the 3×3 named, the
+    arrangement the matrix product makes law). AXIS BLANK-1 HALF:
+    "many inputs at once" — sharpened to SAMPLES via his own variable
+    (for x in samples:; the batch is many SAMPLES, each a row of
+    inputs; "inputs" blurs the axis the shape fight depends on);
+    word swap demanded; blanks 2-5 still open (averaged over ___; one
+    ___ and one ___; hold only ___; target rides ___). SIX
+    VERIFICATIONS still the gate's core. Remaining: 4 blanks + 6
+    verifications → matrix product → Ch 2 done.
+    HONEST LINE BANKED ✓ ("I ran it before predicting" — costume
+    closed, zero penalty, e5 law working). RENAMES + LABEL VERIFIED ✓
+    (samples; "Sample predictions: " — claims true, address right this
+    round). "MACHINE MISS" = the broken verification's ending called
+    honestly (7.29 vs −1.81) — six PROPER ones still owed (broken one
+    redone w/ signs + five new; all w/ pairs + vs-machine endings).
+    SHAPE CLAUSE HALF-BANKED: "one row per sample" ✓; "one column
+    per weights" MISNAMED — the column belongs to a NEURON (his inner
+    loop: one iteration per (weight,bias) = per neuron); one word
+    owed. AXIS 2nd honest flag → taught CONCRETE (his L7 row (1,3) =
+    1 feature + truth in-row vs book's [2,5,-1,2] = 4 features, no
+    truth) + FILL-IN TEMPLATE issued (5 blanks: samples/rows; rows;
+    feature; truth/actual; features; separately). GATE remaining:
+    six verifications; column word; axis restatement → then matrix
+    product + arrays → Ch 2 DONE.
+    GUARD DONE RIGHT (credited): demo wrapped in def run() + __main__
+    guard — importing Neuron prints nothing; professional shape. Claim
+    address imprecise ("modified lesson2" — change is in lesson1;
+    lesson2 byte-identical: layers still layers, print unlabeled).
+    HIS ONE VERIFICATION FAILED 3 WAYS (graded): (1) pair 2×(−0.5) =
+    −1.0 written +1.0 (sign lives in the weight; pairing law includes
+    it); (2) 1.0 + (−4.55) = −3.55 written 3.55 (independent sign
+    drop in the sum); (3) NEVER CONFRONTED: hand 7.29 vs machine −1.81
+    (his own pasted run) — comparison never ran. NEW RULE: every
+    verification ends "vs machine ___: match/miss". Sign family =
+    run-2 glued-minus, bites where negatives stack. PACKAGE OPEN
+    (5): honest line (2nd ask); SIX verifications w/ pairs + vs-
+    machine endings; lesson2 renames + label; shape clause; axis
+    restatement. Then matrix product + arrays → Ch 2 done.
+    OPENER "PREDICTIONS" = MACHINE OUTPUT IN PAPER'S CLOTHES (caught,
+    named): file shows batch loop ALREADY BUILT + RUN in nnfs_
+    lesson2.py (layers=[inputs,[2,5,-1,2],[-1.5,2.7,3.3,-0.8]] →
+    print(output) = his "1."); float tails the fingerprint (paper
+    writes −1.81, machine −1.8099999999999996); e5 law applied: ran
+    before predicting → owed the honest line + six HAND-verifications
+    w/ pairs (named as verification, zero penalty for truth). ALL SIX
+    VALUES VERIFIED CORRECT vs mentor scratch (s2 [8.9, −1.81, 0.2],
+    s3 [1.41, 1.051, 0.026]) — build AHEAD, design clean (Neuron
+    reused in nested loop). REGRESSIONS flagged: "layers" SECOND
+    same-day offense (batch list named layers — those are SAMPLES;
+    Ch 3 needs the word free); __main__ guard ADDED IN WRONG PLACE
+    (line 53 BELOW the e-calls 39-51 it should wrap — change exists,
+    function doesn't; proof: import must print NOTHING); print
+    (output) unlabeled (B3). Shape: "9" ✓ count, arrangement clause
+    owed (his loop answers it: one row per sample). AXIS teach
+    delivered (run-2 batch (x,actual) rows vs book's features-only
+    rows; same = many-at-once; different = where targets live) — his
+    restatement owed. THEN: matrix product (np.dot, shape law) +
+    arrays → Ch 2 finishes.
+    1b SECOND HALF OPENED same day (BK: "let's continue with the
+    next lesson" — pace upside: if it banks tonight he is AHEAD of
+    the line, plan had second half Oct 24). Opener package demanded
+    first, paper-before-code: six paper predictions (samples 2+3 ×
+    his 3 neurons, pairs shown; mentor recomputes on delivery — not
+    stored); shape question (3 samples × 3 neurons → how many
+    outputs, arranged how?); axis question (L7 credit: run-2 batch =
+    (x, actual) rows vs book's batch = samples of features); polish
+    rider (__main__ guard on lesson1). Build preview given: batch →
+    3×3 output (row-per-sample vs column-per-sample = the lesson's
+    shape fight), matrix product (np.dot, weights-first law, shapes
+    decide), NumPy arrays → Chapter 2 finishes → 1b banks.
+    1b FIRST HALF BANKED COMPLETE (same session): the word restored
+    — "Each input has its own weights so that each input's influence
+    can be adjusted independently" (G1 law home after the weekend
+    erosion; honest flag → word named plainly; mentor owned the drip
+    share). Full first-half inventory: confrontation verdict (0.1→
+    1.1 dropped zero), neurons rename, labels, np.allclose witness
+    (run-proven True ×3), output-as-list (unprompted), np.dot
+    one-liner, the word. PACE: ON THE LINE (behind 1 day at open →
+    1b first half banked same-day). Tomorrow: 1b second half
+    (batches/matrix/arrays) w/ opener assigned (samples 2+3 paper
+    predictions, shape + axis questions, __main__ polish); weekend:
+    lesson 2; Monday: lesson 3.
+    THE RE-RUN PASTED: check dot True ×3 (tolerance witness RUN-
+    proven; N2 restored); "layer predictions: [4.8, 1.21, 2.385]"
+    labeled ✓; ONE-LINER verified in file + pasted — np.dot(weights,
+    inputs) + biases, weights-first, labeled "Numpy layer
+    predictions", same three numbers ✓. PASTE TRIMMED (named, no
+    damage — trimmed part = yesterday's banked E-blocks; lesson1
+    unchanged: 6 print_prediction calls, e1 at line 38, no main
+    guard; RULE stated: a trim gets DECLARED, never silent; design
+    cure noted for tomorrow: if __name__ == "__main__" guard →
+    imports clean → pastes whole by construction). HONEST FLAG on
+    the word ("i really don't know what exact word you are
+    expecting me") → WORD NAMED plainly: independently — HIS G1 word,
+    two days old; full sentence handed for recital (mentor owns the
+    drip-noise share: asks were blanks, referent lost). With the
+    sentence spoken: 1b FIRST HALF BANKS COMPLETE (verdict, rename,
+    labels, tolerance witness, output-as-list, one-liner). Tomorrow:
+    batches → matrix product → arrays (1b second half) + __main__
+    guard polish.
+    CLAIMS CHECKED AGAINST FILE: rename ✓ (neurons = len(weights));
+    check_dot ✓ (np.allclose — the tolerance witness, standard fix —
+    verified by file-read, NOT by his run; paste-the-run rule stated
+    again); SURPRISE CREDIT: he built the OUTPUT-AS-A-THING
+    unprompted (predictions.append(n.predict()); print(predictions))
+    — the layer's output as ONE list, the Ch-3 bridge walked onto
+    solo. VERDICT BANKED ✓: 0.2+0.1+2.5+2 = 4.8; slip named — 0.1
+    became 1.1, one dropped zero, prediction moved by exactly 1.0.
+    STILL OWED: the WORD (4th ask — now BLOCKING: 1b first half does
+    not bank without it; escalation stated plainly); re-run paste
+    (E-blocks + layer output + check dot True restored on N2); ONE
+    LABEL (print(predictions) is a bare list — B3: "layer
+    predictions: [...]"); np.dot(weights, inputs) + biases one-liner
+    paste (same three numbers). One message: word + re-run paste +
+    one-liner paste → 1b first half banks; batches tomorrow.
+    THE LAYER RUN PASTED (nnfs_lesson2.py): DESIGN CREDIT — he
+    IMPORTED his own Neuron (from nnfs_lesson1 import Neuron —
+    extend-don't-replace in an import line; E-blocks printed because
+    importing runs the module). Machine spoke: [4.8, 1.21, 2.385];
+    paper [5.8, 1.21, 2.385] — 2 of 3 matched; N1 CONFRONTATION
+    LANDED (paper 5.8 vs machine 4.8; his own E2 paste held the
+    truth; his chain slip: intermediate wrote "1.1" for 1.6+(−1.5)=
+    0.1 — pointed at the STEP, he recomputes). LANDMINE FIRED: check
+    dot FALSE on N2 — day-8 watch came true (exact float == across
+    different summation orders: sum() L-to-R vs np.dot grouping →
+    one-bit difference → False). TAUGHT: every addition rounds,
+    order changes bits; fix = tolerance witness (abs diff < 1e-9 or
+    np.allclose) — GATE ITEM: fix check_dot, re-run, paste True
+    restored. NAMING BUG: "layers = len(weights)" — those are
+    NEURONS (1 layer, 3 neurons; the name becomes a lie in Ch 3) —
+    rename owed. OUTPUT-AS-THING owed: he prints 3 separate blocks;
+    the layer's output is ONE list of 3 (what a next layer EATS —
+    Ch 3 bridge); the np.dot one-liner shows it. DELIVERABLES (5):
+    word (3rd ask — carried debt w/ weight); confrontation verdict;
+    rename + labels on layer blocks (re-run paste); check_dot fix
+    paste; np.dot(weights, inputs) + biases paste. Then 1b first
+    half banks; second half (batches/matrix product/arrays) =
+    tomorrow per the line.
+    CLARIFYING QUESTION (good ask): "use your inputs + my own
+    weights/bias?" → NO — the opener's exact data (paper and run must
+    compute the SAME neurons or the confrontation dies; prediction
+    discipline's whole point). Design freedom = HOW (loop or
+    Layer-on-Neuron), not WHAT (book's weights/biases). Own invented
+    weights = extra credit IN ADDITION, never instead. Deliverable
+    list restated: word + layer run paste + np.dot paste + verdict.
+    WHERE-CLAUSE BANKED ✓ ("after summing all inputs with their
+    weights, bias added at the last") — law #2 complete. OPENER
+    BANKED AS-WRITTEN: predictions recorded [5.8, 1.21, 2.385] —
+    Neurons 2, 3 clean; Neuron 1 pairs correct but number is WRONG
+    (his intermediate chain: 1.6 + (−1.5) became "1.1" — true 0.1;
+    NOT handed — confrontation engineered instead: his Neuron 1 IS
+    his e2 neuron, machine printed its truth 2 days ago, in his own
+    paste; he must find his own slip via recompute). INDEPENDENTLY
+    2nd unanswered ask (regression watch — the word survived the
+    gate, now eroding; demanded as ride-along). BUILD OPENED (1b
+    first half): layer of 3, same inputs, own weight-vectors + biases,
+    output list of 3 — HIS design (loop or Layer-on-Neuron class;
+    extend or new file, his call); labels per B3; np.dot(weights,
+    inputs) + biases == same three numbers (p. 38); confrontation
+    verdict owed (one sentence: where did the chain break). One
+    message: word + run paste + np.dot paste + verdict. Clock live:
+    1b banks today (pace verdict).
+    WARM-UP GRADED (his 4 laws): #1 index pairing ✓ banked. #2
+    count ✓ but the WHERE half skipped AGAIN (3rd lifetime; he
+    landed the full sentence day 8 — "only once, after the dot
+    product completes"; one clause owed). #3 REGRESSION —
+    "independently" vanished; recital fell back to pre-teach
+    phrasing ("adjust the weights to predict"); the mechanism word
+    demanded back. #4 ✓ banked — 64-bit + base 2 + inexactness, 1/3
+    twin deployed correctly. OPENER ABSENT — half package (drip law
+    noted, first day back). Next message owed WHOLE: where-clause +
+    independently restored + three layer predictions (pairs shown,
+    paper first). Mentor grading-ready ([4.8, 1.21, 2.385] — not
+    handed). Then: build the layer (his design, NumPy witness); 1b
+    banks today per pace verdict.
+    first, per pact — behind by one session-day (Thu Oct 22 missed;
+    0 units banked since Oct 21; line: Oct 27 → 1b+2+3). Catch-up
+    plan stated: 1b banks today (opener + layer code + np.dot
+    witness), 1b second half Oct 24, 2 over weekend, 3 Monday.
+    Package demanded (pact-compressed, no drips): warm-up = four
+    earned laws one line each (pairing/index; bias once-after;
+    independently; noise=representation) + opener = three paper
+    predictions for the book's 3-neuron layer, pairs shown, before
+    any code. Mentor grading-ready (book: [4.8, 1.21, 2.385] — not
+    handed).
+- 2026-10-21 (day 8, setup): BOOK ARRIVED — SPINE RE-ANCHORED TO NNFS.
+  BK brought the book (Kinsley & Kukieła, 658pp, 22ch, PDF in
+  ~/Downloads); mentor scanned chapter boundaries end to end. Autograd
+  fork put to BK; his call, his words: "I want to understand the
+  basics of Neural network first, then we can go back Andrej
+  Karpathy's autograd" — engine → NNFS-8.5 capstone after book Ch 9
+  owned; Value/L8 stay load-bearing for the return. Credits applied
+  from L1-L8 (Ch1 full; Ch2/5/6/17 partial; Ch7/8 strong; Ch9/10-16/
+  18-22 none); credits ≠ exemptions, gates unchanged. Warm-up debts
+  (a-e) carried UNCHANGED — they gate the first book lesson. No
+  content covered, no runs, no bugs today; progress.md remains the
+  single state file.
+  LATER SAME DAY — BK RESTARTED THE LESSON: "I want to restart the
+  lesson, now curate the lesson based on the book." Warm-up debts
+  (a-e) dissolved by BK choice (dissolve ≠ delete: L1-L8 credits
+  stand; day-7 log keeps debt details). NNFS-1 SPLIT: 1a = multi-
+  input neuron + dot product (PDF pp. 22-36); 1b = layer + batches +
+  matrix product + NumPy (PDF pp. 26-54). LESSON 1a DELIVERED in
+  session: L1 bridge, pairing law, dot product named (book's own
+  move: call a "inputs", b "weights"), predictions P1-P5, exercises
+  E1-E5 (pure Python first, NumPy last on HIS machine), gates G1-G5,
+  strict promotion contract restated. Mid-lesson: P-phase landed
+  5/5 correct (2.3/4.8/20/4.3/11.5), swap probe predicted with no
+  peek possible; two skips flagged + carried: P4's yes/no part,
+  P5's negative-weight spec (fix rides on E3). E-phase + G-phase
+  owed — gates still open.
+  LESSON CLOSE (same day, later): NNFS-1a PASSED after ~45 rounds.
+  Arc: 4 file-check rounds with zero pastes → the template tool
+  (run-2's own invention) broke the dam → real runs → guard proven
+  → the impossible 3.0.2 caught by a six-interpreter probe → honest
+  exit credited → float package earned from his own machine's paste →
+  exam: INDEX at round ~30 (the pairing law finally in his mouth),
+  "independently" at the last word of the last gate. Wrong-answer
+  inventory (all taught, all fixed): claims-without-paste; dead
+  __post__init (mangled, never fired); x*b letters vs his own law;
+  unlabeled prints; E-mapping confusion (drill≠E3, invented
+  neuron≠E5); bias dropped from E5 head-math; 0.99999 recall miss;
+  "sum of two matrices"; 32-bit claim (his own tails prove 64);
+  "lose the prediction" verdict-no-mechanism ×2. Strengths: design
+  decisions (dataclass+zip dot; dot/predict SEPARATION = G3/G4 in
+  code; check_dot = NumPy-as-witness; venv + pinned reqs +
+  speaker-named prompts); the guard built, probed, proven; honest
+  exits when offered; the float inference chain in his own words;
+  "independently" landed cold after the walked teach. NNFS-1b opens
+  at resume — opener: the book's 3-neuron layer on paper.
+SESSION WRAP (end of day 8): pacing question asked — projection
+  given from the run's own data: 16 units remaining (1b..15 + 8.5
+  capstone), 18-26 sessions est. 1a's 45 rounds = the evidence-
+  discipline tax, now PAID and carried (rules ride in the resume
+  point); credits accelerate lessons 5/6/7/17; mountains 8/9 at
+  2-3 sessions each. Cadence scenarios: daily → early-mid Nov 2026;
+  3-4/wk → late Nov–early Dec; 2-3/wk → mid-late Dec; 1-2/wk →
+  Jan-Feb 2027. Mentor recommendation: 3-5 sessions/week (the
+  run-2 rhythm) → book done ~early December; consistency beats
+  marathons; sleep between sessions is where his habits
+  consolidated. OPENER STANDING: the 3-neuron layer on paper
+  (inputs [1,2,3,2.5]; weights [[0.2,0.8,-0.5,1],[0.5,-0.91,0.26,
+  -0.5],[-0.26,-0.27,0.17,0.87]]; biases [2,3,0.5] — three
+  predictions, pairs shown, before any code). NEXT SESSION: warm-up
+  recital of earned laws (index pairing; bias once-after;
+  independently; noise = representation) → opener grades → layer
+  lesson begins.
+- 2026-10-15 (day 7, very long): L8 OPENED — VALUE BUILT, MECHANISM
+  EARNED; the hardest-fought lesson of the run. Warm-up FAILED at
+  round 4 (deadline pre-announced and held): (a) the word "bottoms"
+  never fired; (b) trap arithmetic landed (+2/−2 → 4/4 → average 4 ✓)
+  but the verdict sentences never did; (c) tolerance package: ZERO
+  deliveries in 4 calls; (d) landed (2×0=0, 7−0=7). Prediction d=4
+  fired cold in warm-up round 4, machine-proven hours later — the
+  day's whole arc in one number. L8 arc: no-clue flag → dunder teach
+  (+ is a method call in disguise; probe (2).__add__(3)) → BK fired
+  "interpreter error, will not work" WITHOUT RUNNING → demanded run →
+  probe pasted: 5, 6 — SECOND career self-falsification; the built-in-
+  magic theory died by his own hands. Narration battles ~6 rounds:
+  "+ sums two numbers" (definition, not mechanism) → god-interpreter
+  parse narration ("sees operand, moves to next character") → killed
+  by his own paste (no + in (2).__add__(3), yet 5 — summing cannot
+  live in the operator) → "ints support default methods" (possession
+  conceded; "might've" hedge charged against his own pasted evidence;
+  "supports is passive — possession ≠ dispatch"). MENTOR ERROR ×1:
+  "frames" jargon unanchored, ~3 rounds cost, owned in-thread.
+  lesson8.py v1: design RIGHT (holds/takes/returns in code; return
+  Value(self.x + y.x) — NEW box, the hard one ✓; __str__ unprompted,
+  NeuronInput instinct) but DEAD on his 3.9.6 (typing.Self needs
+  3.11; ImportError line 1; provenance asked, unanswered) and the
+  OPERATOR DODGED (manual a.__mul__(b).__add__(c)). v2 "simplified":
+  DEMOLITION — class deleted, bare ints, prints 4 ("the 4 was never
+  the lesson — the OWNER of the 4 is"; passed work is load-bearing).
+  v3: THE RENT — class Value(int): his methods got called but int's
+  coercion did the box-work (middle managers); two-doors landmine
+  proven (v.x=99 → print(v) 2, print(v.x) 99 — a rented box can lie);
+  deleted his own __str__ for the rent; TAKES regressed (y: int,
+  bare). v4: rent out, GHOST kept (bare self.x + y) → boxed all
+  three + d=a*b+c → CRASH BY HIS OWN RUN, FIRST PASTE OF THE DAY:
+  line 11 in __mul__, self.x * y, TypeError 'int' and 'Value' —
+  dispatch proven by his own crash (Python stood inside his body).
+  Claims-without-paste ×5 before it (wrote lesson8 / simplified
+  version / "check now" ×2 / "Fixed") — the day-1 family, dominant.
+  Fix his, his words: "the Value object attribute x with the self
+  object x" (y.x restored; "Fixed" checked TRUE). THE SUMMIT:
+  package landed WHOLE — prediction −16 WRITTEN BEFORE RUN ✓
+  (signed clean; 3 sign exposures, 0 bites today), demo pasted −16 ✓
+  (a + sign printed a subtraction: the operator OBEYED his lying
+  __add__ — dispatch evidence #2), restore + clean 4 pasted — his
+  terminal, his prompt. Death-line quote landed (self.x * y).
+  Docstring in-file, his words: holds a scalar / accepts the same
+  Class, returns the same Class, which helps to chain / example
+  chain a*b+c+d. Mechanism sentence, 8+ rounds, finally SPOKEN IN
+  HIS OWN CONSTRUCTION: "looks for a method __add__ and calls the
+  method with an operand as an argument, same for __mul__" — frames
+  1-2 spoken, 3 implied, 4 lives in his docstring — PASSED on words
+  + two runs of evidence. Footnote rides: the request goes to the
+  LEFT operand specifically (his TypeError's own order; his telling
+  flipped it once — read evidence words exactly). File home to
+  neural-network/ after 7 calls; post-header run mentor-verified 4
+  (comment-only delta; paste waived). Bugs: NEW families — DEMOLITION
+  (gut passed work to fix broken paint), THE RENT (inherit machinery,
+  delete own strengths for it), RENT GHOST (rent-dependent design
+  surviving the eviction — crash by design), ROUTING THE PROOF
+  ("you check using python3.14" — refused; the printer is his
+  machine), imagination-verdict (future error stated as fact on an
+  unrun line). Recurring: god-interpreter ×2, label-echo ("HOLDS" —
+  the blank's name, not its content), hedge ("might've"), operand-
+  order flip, silent skips (warm-up ×4 rounds; still #1 cost).
+  Honest flags ×3 (no clue / what is "frame" / didn't understand) —
+  all earned their teach; the "frame" flag explained the drift.
+  Strengths: second career self-falsification, design decisions
+  correct IN CODE (v1 TAKES/RETURN-new-box), __str__ unprompted,
+  prediction discipline landing AT the summit, the full paste
+  package WHOLE (predict → demo → restore → clean), box-in
+  self-restored, docstring self-authored with the chain-reason,
+  mechanism spoken in own words after 8 rounds. Deeper chew
+  (m + 2Δw + Δb → lr(x²+1)=1) carried 3× — never reached; the L9
+  bridge is now concrete: w*x + b IS a Value chain.
 - 2026-10-14 (day 6, long): L7 PASSED — batches/MSE. Night-and-day
   opening: named warm-up fired WHOLE in the first message (meaning line
   all four slots; slope_w −27.9996 self-computed via own rows — nudged
