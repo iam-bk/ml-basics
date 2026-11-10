@@ -53,8 +53,12 @@ machine → exercises. Book lessons:
  samples, matrix product, NumPy arrays. CREDIT: L7 batch-as-rows
  (NOTE: book's batch = several samples of features — same word,
  different axis; teach the distinction, don't hand it).
- NNFS-2  Ch 3 (55-67): adding layers, shapes.
+ [PASSED 2026-11-10 — error-reading re-test closed it]
+ NNFS-2  Ch 3 (55-67): adding layers, shapes. [IN PROGRESS — build +
+ run + paper pred done 2026-11-10; shape law (weights2 width = L1
+ neuron count) NOT YET → cold re-test]
  NNFS-3  Ch 4 (68-106): activation functions; why non-linearity.
+ [OPENED 2026-11-10 — collapse + ReLU bend discovered; not banked]
  NNFS-4  Ch 5 (107-126): CCE, one-hot, log-likelihood, accuracy.
  CREDIT: squared error (L2/L7). NEW: classification loss.
  NNFS-5  Ch 6 (127-134): optimization idea, random search. CREDIT:
@@ -78,7 +82,42 @@ machine → exercises. Book lessons:
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
 
-## Resume point (next session — 2026-11-03 close: 1b ONE ITEM SHORT; NNFS-2 opened)
+## Resume point (next session — 2026-11-10 close: 1b BANKED; NNFS-2 build done; NNFS-3 opened)
+
+RESUME HERE (written 2026-11-10, supersedes the Nov 3 block below):
+1. PACE VERDICT first. Banked since Oct 23: NNFS-1b only (Nov 10).
+   Milestone line says 8+8.5 done by Nov 10 → far behind. ~Nov 30
+   finish needs near-daily sessions from Nov 11; else December.
+2. COLD RE-TESTS, one at a time, NEW numbers (don't reuse today's):
+   a. Law 3: separate weights → each input's influence (size AND
+      sign) adjusted INDEPENDENTLY. Nov 10 said a shared w "wouldn't
+      impact the second input" (false — it scales all identically).
+      Taught with y = 3·x1 − 2·x2 vs w·(x1+x2).
+   b. Law 4: 0.1 in BASE 2 repeats forever (like 1/3 in base 10) →
+      64-bit cut to nearest → leftover = tail; NOT a bug because the
+      math is exact, it's representation. Nov 10: wrote 0.333…
+      (base-10 1/3) for the base-2 part, no 64-bit cut, "no" w/o why.
+   c. NNFS-2 shape law: e.g. 5 samples × 4 features, L1 = 6 neurons
+      → L1 output (5×6), weights2 row width 6 (= L1 neuron count;
+      samples/features never enter). Nov 10: "3×4" and "4". PASS →
+      NNFS-2 BANKS (build/run/prediction already done).
+   d. NNFS-3 collapse + ReLU, own words, BOTH halves: (1) layer =
+      multiply+add; (a·x+b)·k+c stays w·x+b → any depth collapses to
+      one neuron; (2) ReLU adds a bend → slope flat (0) in one region,
+      rising in another; single w·x+b has ONE slope everywhere. Nov
+      10: (1) "not sure" cold, landed only via template (blank
+      "value and sign" ≠ weight and bias); (2) first half only.
+3. NNFS-3 continues: read Ch 4 (pp. 68-106) — ReLU in numpy
+   (np.maximum(0, …)), then softmax. Build: add ReLU between the two
+   Layers in nnfs_lesson4.py (or new file), predict which layer-1
+   values get clipped BEFORE running (book data: L1 row 2 has −1.81).
+WATCH: SKIPPED HALVES persisted (4× Nov 10) + one-word answers
+("no", "a"). Demand labels 1/2/3; templates with blanks work.
+Plugging x where h belongs (y = 3·x + 4) — read the layer formula.
+Run with `uv run`/venv, not bare python3.
+
+---
+## Resume point (2026-11-03 close: 1b ONE ITEM SHORT; NNFS-2 opened)
 
 RESUME HERE (written 2026-11-03, supersedes the 1b "REMAINING" and
 "TOMORROW'S OPENER" lines below):
@@ -260,6 +299,31 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-11-10 (day 12, ~3h30 with a break): 1b BANKED; NNFS-2 build
+    run; NNFS-3 opened. Pace: far behind (Nov 10 line = 8+8.5).
+    Re-tests: (a) Law 2 PASS ("once, after the dot product" — both
+    halves, first pass after 3 fails). (b) Law 3 NOT YET (no
+    "independently"; claimed shared w doesn't affect input 2) →
+    re-taught 3·x1 − 2·x2. (c) Law 4 NOT YET (0.333… base-10 for the
+    base-2 part, no 64-bit cut, bug "no" w/o why) → re-taught base-2
+    0.0001100110011… picture. (d) Error reading PASS (4 = samples'
+    columns/features, 3 = weights' rows/neurons, @ compares first's
+    cols vs second's rows — Nov 3 reversal fixed) → NNFS-1b BANKED.
+    (e) 7-neuron shapes NOT YET ("3×4", "4" — after asking for the
+    input/weights shapes (3,4)/(7,4)) → re-taught (3,4)@(4,7)→(3,7).
+    NNFS-2: paper L2 s1 n1 4.8·0.1 + 1.21·(−0.14) + 2.385·0.5 − 1 =
+    0.5031 ✓ (signs clean). nnfs_lesson4.py (BK's own, two Layers
+    chained) predictions 3/3 labelled + L1 row recomputed by hand:
+    shape (3,3), 0.5031, True → run pasted, matches book p. 57 ✓
+    (ran bare python3 — nit). NNFS-3: predicted "yes" two linear
+    layers > one; disproved it himself: 3·(2x+1)+4 = 6x+7 (first
+    plugged x=5 instead of simplifying), −4·(5x−2)+1 = −20x+9 ✓ signs.
+    ReLU asked "what is it" → taught; asked for illustration →
+    ASCII table/plots (h = x−1, y = 2h+1); good catch questioning
+    "45°" vs the flat part. ReLU exercise: h 11/0 ✓ but y used x not
+    h (3·5+4) + sign slip (3·−5+4 = 11) → fixed 37/4; collapse
+    question "I don't know" → walked via x = −10 point. Own-words:
+    collapse via template only; ReLU sentence half. Skipped halves 4×.
 - 2026-11-03 (day 11, ~1h45): 1b NEARLY BANKED; NNFS-2 opened.
     Pace: behind (11 days, 0 units since Oct 23; finish → ~Nov 30).
     Warm-up 1/4: Law 1 pass (Oct 30); Law 2 not yet ×2 ("after the
