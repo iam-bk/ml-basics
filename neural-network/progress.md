@@ -54,13 +54,26 @@ machine → exercises. Book lessons:
  (NOTE: book's batch = several samples of features — same word,
  different axis; teach the distinction, don't hand it).
  [PASSED 2026-11-10 — error-reading re-test closed it]
- NNFS-2  Ch 3 (55-67): adding layers, shapes. [IN PROGRESS — build +
- run + paper pred done 2026-11-10; shape law (weights2 width = L1
- neuron count) NOT YET → cold re-test]
+ NNFS-2  Ch 3 (55-67): adding layers, shapes. [PASSED 2026-11-12 —
+ shape re-test (8×3, L1=5, L2=4 → 8×5, width 5 because L2's input
+ is L1's output, 8×4) closed it]
  NNFS-3  Ch 4 (68-106): activation functions; why non-linearity.
- [OPENED 2026-11-10 — collapse + ReLU bend discovered; not banked]
+ [PASSED 2026-11-25 = ROADMAP 1.2 — on understanding (assessment
+ standard changed by BK: understanding, not wording). History: ReLU part: taught + BUILD DONE 2026-11-11
+ (nnfs_lesson4.py MultiLayer, checks A/B True); own-words collapse+
+ ReLU NOT YET; softmax TAUGHT 2026-11-12 (exp+normalize, shift
+ invariance, overflow → subtract max, per-row axis=1 keepdims);
+ shift-guarantee "why" NOT YET; softmax BUILD DONE 2026-11-19
+ (softmax() last layer, raw kept in predictions + softmax_predictions,
+ witnesses A/B/C pass, B shown failing on bad input)]
+ ROADMAP RE-PLANNED 2026-11-19: this track = ROADMAP Phase 1 units
+ 1.2–1.7 (NNFS-3,4,6,7,8,9,10-11 skim). NNFS-5, 12-15 skipped/skimmed.
  NNFS-4  Ch 5 (107-126): CCE, one-hot, log-likelihood, accuracy.
  CREDIT: squared error (L2/L7). NEW: classification loss.
+ [PASSED 2026-11-25 = ROADMAP 1.3 — batch loss + accuracy by hand,
+ why-not-accuracy-for-training, cross_entropy_loss() (clip, mean) +
+ accuracy() in nnfs_lesson4.py → 1.0278 / 0.667 match hand calc.
+ Two witnesses (loss≈1.03, acc=2/3) not added yet — nit]
  NNFS-5  Ch 6 (127-134): optimization idea, random search. CREDIT:
  BK's gradient steps are AHEAD of this chapter.
  NNFS-6  Ch 7 (135-161): analytical derivatives. CREDIT: numerical
@@ -82,9 +95,136 @@ machine → exercises. Book lessons:
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
 
-## Resume point (next session — 2026-11-10 close: 1b BANKED; NNFS-2 build done; NNFS-3 opened)
+## Resume point (2026-11-25 close — 1.2 + 1.3 passed; standard changed)
 
-RESUME HERE (written 2026-11-10, supersedes the Nov 3 block below):
+ASSESSMENT STANDARD CHANGED (BK, 2026-11-25): "we are repeating on
+the same loop… Don't expect a pixel perfect word or answer, just
+check the understanding and move on." → checks = compute / predict /
+apply; pass on understanding, give precise wording as a note; at most
+one quick re-check, no re-test loops. (Memory: judge-understanding-
+not-wording.) Old re-test items (Law 3, collapse, softmax shift) are
+CLOSED — practise them inside later units, don't re-test.
+
+RESUME HERE (supersedes all blocks below):
+1. ROADMAP unit 1.4 — derivatives + chain rule, FAST PASS (credit L3
+   numerical slope, L6 two-parameter law). Teach chain rule with
+   numbers (e.g. y = 3·(2x+1)²: nudge x → how much y moves = outer
+   slope × inner slope), then partials on w·x+b. Build: numeric vs
+   analytic slope check in code. Then 1.5 backprop.
+2. Nit: add the 2 witnesses (loss≈1.03 atol 0.01, acc==2/3) in run().
+3. Sessions/week: BK chose 4 (2026-11-25) → Dec 24 Phase 1 date holds.
+WATCH: "Done" without paste (×1 today, I ran it); many "what do you
+want me to do / what is X" — give one-step concrete briefs up front
+(signatures, inputs, expected output). Note: `uv run` only finds
+numpy because BK's venv is active (no pyproject) — use venv/bin/python
+when running myself.
+
+## Resume point (2026-11-20, recorded 2026-11-25 — rules.md done; cross-entropy opened)
+
+RESUME HERE (supersedes the Nov 19 block below):
+1. Gap Nov 20 → Nov 25 (>4 days) → quick re-plan first (ROADMAP rule
+   5). Sessions/week still unconfirmed (plan assumes 4).
+2. COLD re-tests (rules.md lines accepted Nov 20; test WITHOUT the
+   file, then read it): Law 3, Law 4, collapse+ReLU, softmax shift.
+   Pass = rule + why in own words, every part.
+3. 1.3 CROSS-ENTROPY continues. Done: ln/exp/base e taught (np.log =
+   ln; base only rescales); loss = −ln(p_correct); ranked own net's
+   rows (p 0.915/0.774/0.072 → s1<s0<s2) ✓; "much bigger" for
+   confident-wrong ✓ but guessed 1−p scale (~30/~90); ran −ln →
+   0.089/0.256/2.631. OPEN QUESTION: ratio s2/s0 ≈ 10× under CE vs
+   ≈ 4× under 1−p → why CE punishes confident-wrong (→ ∞ as p → 0).
+   Next: one-hot, batch CE via indexing, clip (log(0)), accuracy;
+   then build into nnfs_lesson4.py with prediction first.
+
+## Resume point (2026-11-19, recorded 2026-11-20 — softmax build done; roadmap re-planned)
+
+RESUME HERE (supersedes the Nov 12 block below):
+1. rules.md (BK's own words, rule + "Why:"): written Nov 19 — Law 3
+   and Law 4 lines present but no mechanism; collapse+ReLU blank;
+   softmax shift missing. Review each line pass/not yet, BK rewrites.
+2. Re-tests still NOT YET (0/4 on Nov 19, all fail at the "why"):
+   Law 3, Law 4, collapse+ReLU, softmax shift. Content as Nov 12
+   block below. Re-test cold once rules.md lines pass.
+3. NEW: ROADMAP unit 1.3 — cross-entropy loss, one-hot, accuracy
+   (NNFS-4). Teach with numbers, predict before runs.
+Answering standard: every numbered part answered; prediction before
+every run; paste output; uv run.
+
+## Resume point (2026-11-12, recorded 2026-11-19 — NNFS-2 banked; softmax taught)
+
+RESUME HERE (supersedes the Nov 11 block below):
+1. PACE: Nov 12 banked NNFS-2. Then a 7-day gap (back Nov 19).
+   ~13 units left, 11 days to Nov 30 → target not reachable; re-plan.
+2. COLD RE-TESTS (new numbers, one at a time):
+   a. Law 3 (4 not-yets): MECHANISM (one shared w multiplies every
+      input by the same number → all pushed the same direction) +
+      own weight gives each input its own STRENGTH and SIGN.
+   b. Law 4 (3/5 links Nov 12): add 1/3-in-base-10 comparison,
+      tail = rounding leftover, not a bug = storage not math.
+      Hook: "rounding is where the tail comes from; storage is the
+      reason it's not a bug."
+   c. Collapse+ReLU (1.5/4 Nov 12): stacked w·x+b stays w·x+b
+      (collapse); ReLU bends; linear = ONE slope everywhere vs ReLU
+      net slope 0 left / 6 right (rise-per-step table re-taught).
+   d. Softmax shift guarantee (Nov 12 not yet): after −max every
+      value ≤0 → e^v ≤1 (no overflow); every row holds a 0 → e^0=1
+      → row total ≥1 (no divide-by-zero, even if others underflow
+      to 0.0 — [0,−1000] → [1, 0.0]).
+3. SOFTMAX BUILD (brief given Nov 12, unanswered): softmax on LAST
+   layer of MultiLayer only; per-row max+sum (axis=1, keepdims);
+   witnesses A rows sum to 1, B all in [0,1], C argmax unchanged;
+   paste `uv run` output. PREDICTION FIRST on L2-with-ReLU rows:
+   winning column per row (0,0,1) and row 0 top prob >/< 50% (≈77%).
+WATCH: partial answers (Nov 12 softmax check: answered "which" and
+skipped "why" until pushed); "because of exponential" = math reason
+where a storage reason was needed (links to Law 4).
+
+## Resume point (2026-11-11 close: ReLU build done; 0/4 re-tests)
+
+TEACHING MODE CHANGE (BK, 2026-11-11): "the idea of the learning is
+through you … guide me with practical examples, and assess me. I
+haven't read the book." → Claude TEACHES each topic with worked
+numeric examples; NEVER assign book pages or book lookups. NNFS stays
+the syllabus + data source only. Gates/strictness/BK-writes-code
+unchanged.
+
+RESUME HERE (written 2026-11-11, supersedes the Nov 10 block below):
+1. PACE VERDICT. Banked since Oct 23: NNFS-1b only. ~14 units left;
+   Nov 30 needs ~1 unit/day. Nov 11 banked nothing (re-tests 0/4).
+2. COLD RE-TESTS, NEW numbers again, one at a time — same four:
+   a. Law 3 (3rd not yet): must give MECHANISM (shared w multiplies
+      every input by the SAME number → same direction; can't make
+      one push up, other down) + "INDEPENDENTLY" (strength AND sign).
+      Nov 11: "might not adjust the knob properly towards the slope".
+      Taught: mixing-desk sliders; study 5h/social 3h, w=2 → +10/+6
+      vs w1=2,w2=−1 → +10/−3.
+   b. Law 4: full chain — base 2 → 0.1 repeats forever (like 1/3 in
+      base 10) → 64 bits → rounded to nearest → leftover = tail →
+      not a bug (storage, math exact). Nov 11 gave 2 of 4 links
+      (base 2, never-ending) + "no" without why.
+   c. Shape-law WHY only: Nov 11 all numbers right ((5,4)@(4,6) →
+      5×6; weights2 2×6; L2 out 5×2) but no "why 6". Must say: width
+      = L1 NEURON count because L2's input is L1's output (one number
+      per L1 neuron); samples/features never enter. PASS → NNFS-2
+      BANKS.
+   d. Collapse + ReLU, 4 halves: layer = multiply + add; result stays
+      w·x+b → collapses; ReLU adds a bend; w·x+b has ONE slope
+      everywhere (ReLU: 0 one side, rising the other). Nov 11: only
+      "ReLU adds the bend", misfiled under part 1.
+   Suggested (not yet adopted): BK keeps his own rules.md, one line
+   per law, read at session start.
+3. NNFS-3 continues: TEACH softmax (final-layer numbers →
+   probabilities; exp, normalize, overflow subtract-max) with worked
+   numbers; predict before any run; then build into MultiLayer as the
+   last-layer activation (fits his i+1 != layers branch).
+WATCH: answers SHORTER than the question (names topic, skips
+mechanism); "Done"/"True" reported instead of pasted runs — always
+demand the paste; still runs bare python3 (venv active) not uv run.
+
+---
+## Resume point (2026-11-10 close: 1b BANKED; NNFS-2 build done; NNFS-3 opened)
+
+RESUME HERE (written 2026-11-10, superseded by the Nov 11 block above):
 1. PACE VERDICT first. Banked since Oct 23: NNFS-1b only (Nov 10).
    Milestone line says 8+8.5 done by Nov 10 → far behind. ~Nov 30
    finish needs near-daily sessions from Nov 11; else December.
@@ -299,6 +439,102 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-11-25 (day 17, ~1h05): 1.2 + 1.3 PASSED; STANDARD CHANGED.
+    Gap 5 days. Re-plan Q (sessions/week) asked ×3, unanswered.
+    Cold re-tests: Law 3 — part 1 ok, part 2 "independently" again;
+    Law 4 PASS (base 2, 1/3, 64 bits rounded, storage not bug);
+    collapse — "same inputs → same prediction collapse" ✗, then
+    simplified 2(5x+1)−3 → 10x−2 ✗ → 10x−1 ✓, w=10 b=−1 ✓; softmax
+    shift — overflow "why" missing, total≥1 half. BK: "repeating on
+    the same loop… check the understanding and move on" → standard
+    changed, 1.2 passed on demonstrated understanding. Cross-entropy:
+    ratio 10× vs 4× (given); one-hot; batch [0,1,1] → picks
+    .774/.075/.793 → mean 1.026; accuracy first "95%,36%,95%" (per
+    row) ✗ → yes/no/yes = 2/3 ✓. Asked: probs vs argmax vs targets
+    (answer key analogy), where targets come from (labels / recorded
+    / next-token for LLMs), clip args (verified np.clip run), why CE
+    (accuracy slope 0; SE capped; CE steep + clean gradient), how it
+    differs from L4-7 loop (same loop; loss, backprop, stop ≠ 0).
+    Built cross_entropy_loss (forgot mean → fixed) + accuracy();
+    run: 1.0278 / 0.6667 ✓. Witnesses not added.
+- 2026-11-20 (day 16, ~1h30 active; recorded Nov 25): rules.md
+    DONE, cross-entropy opened. BK: "I know what ReLU is, but why
+    ReLU still I am not sure" → re-taught with tax slabs (0.05·max(0,
+    x−3) + 0.05·max(0,x−7); without ReLU → 0.1x−0.5, income 2 → −0.3
+    tax). Income-5 ReLU cell 0 ✗ → 0.10 ✓ after per-neuron steps.
+    BK asked "why does it collapse / how does max prevent it" → open
+    brackets vs an `if`; "what if max hits 0" → off neuron = flat,
+    regions of on/off = slopes; dead-neuron preview. a,b proof for
+    max(0,x−3): a=0 ✓ (after "increases by 1" ✗), b=0 ✓, x=5 → 0 vs
+    2 ✓. "Bend" thought to mean going down → clarified (elbow).
+    Collapse misconception: "if two inputs are same they collapse"
+    ✗ → layers collapse. rules.md lines reached via fill-ins (Law 4:
+    BK added 52 bits ✓; "storage" needed hint). All 4 accepted but
+    mostly scaffolded → must hold cold. Cross-entropy: asked log base
+    (taught ln/e/exp), verified ln(7.389) himself; my invented model
+    numbers confused him → switched to his own net's rows → ranking
+    ✓. Habits: "Done" without paste ×3, many "not sure"/"what do you
+    want me to do" — needs one-step questions.
+- 2026-11-19 (day 15, ~2h20 + re-plan; recorded Nov 20): SOFTMAX
+    BUILD DONE. Re-tests 0/4: (a) Law 3 — "same direction" aimed at
+    prediction not inputs; "independently" again; fill-in practice:
+    added bias per input (Law 2 slip), "own weight" for strength.
+    (b) Law 4 — same 3 links, skipped 1/3 + why-not-bug. (c) Collapse
+    — 1a ✓, 12x−2 ✓ but no "still w·x+b", "45°" again, 2b outputs
+    only. (d) Shift — "since we subtracted max" (no ≤0→≤1), echoed
+    question for total≥1. Softmax: predicted winners by |value|
+    (2,2,1) ✗ → (0,0,1) ✓; shift row 0 added instead of subtracted
+    (−1.53565 ✗). Code: order shift→normalize→exp ✗ → fixed; `if not
+    x` on ndarray → ValueError → removed; witness B `c<0 and c>1`
+    never fails → fixed, shown failing on [-0.2,1.2] (A passes it —
+    both needed); softmax overwrote raw → Neuron-1 check False →
+    BK: "softmax value instead of actual" ✓ → softmax_predictions
+    field; A/B/C pass; row 0 pred 77/17/6 vs 77.4/16.5/6.1 ✓. Nits:
+    "Done"/"Completed" without paste ×5, skipped predictions ×3,
+    python3 not uv. BK asked if this learning still adds value →
+    ROADMAP re-planned (judgment goal; Phase 1 → Dec 24; evals track
+    from Dec 1). rules.md adopted, partly written.
+- 2026-11-12 (day 14; closed without /end-learning, recorded Nov
+    19): NNFS-2 BANKED; softmax taught. Re-tests: (a) Law 3 NOT YET
+    (4th) — "independently", no mechanism, no strength/sign. (b) Law
+    4 NOT YET — base 2 ✓, never-ending ✓, 64-bit nearest ✓; missing
+    1/3 tie, tail=rounding, not-a-bug=storage. (c) Shapes PASS (8×5,
+    "5 because L2 input is L1 output", 8×4) → NNFS-2 BANKED. (d)
+    Collapse+ReLU NOT YET 1.5/4 — "ReLU stacks at 45°" for one-slope
+    half; re-taught with rise-per-step table. Softmax: [1,1,1] →
+    1/3 ✓, [3,0] → 95/5 ✓, +10 no change ✓ (corrected to e^v·e^10
+    cancels); claimed +1000 no change → predicted overflow, ran uv:
+    inf/nan ✓ observed; DERIVED subtract-max himself ([3,0] →
+    0.9526/0.0474 ✓). Guessed whole-matrix max ✗ → taught per-row
+    axis=1 keepdims; m−max on [[1,5],[3,2]] → [−4,0],[0,−1] ✓.
+    Why-check: "row max → 0 → e^0=1" ✓, overflow "no" w/o ≤0
+    mechanism, total≠0 "because of exponential" ✗ (underflow can
+    give 0.0; the 1 guarantees ≥1) → NOT YET. Prompt suggestions
+    disabled at BK's request (were suggesting answers).
+- 2026-11-11 (day 13, ~3h20 with breaks): RELU BUILD DONE; re-tests
+    0/4. TEACHING MODE CHANGED: BK won't read the book — Claude
+    teaches with examples (see Resume block). Re-tests: (a) Law 3
+    NOT YET (3rd) — "might not adjust the knob properly", no
+    mechanism, no "independently". (b) Law 4 NOT YET — base 2 +
+    never-ending ✓, no 1/3 tie, no 64-bit cut, bug "no" w/o why.
+    (c) Shapes NOT YET — numbers all ✓ (5×6, weights2 2×6, 5×2) but
+    "why 6" missing. (d) Collapse+ReLU NOT YET — one half of four.
+    ReLU numpy taught (np.maximum vs np.max trap — BK had said
+    "returns the max"). Checks: [[0,2],[4,0]] ✓, (2,2)/(3,3) ✓ after
+    prompt; L1 after ReLU predicted ✓ (only −1.81→0). L2 row 1:
+    predicted CHANGE (applied ReLU to L2 output) ✗ → after placement
+    fix, computed 0.5031/−1.04185 by hand ✓ but said "different"
+    first without computing ✗. Row 2 n1 = −0.01 ✓ first try. Row 3
+    unchanged "no negative value" ✓ (transfer). BUILD: rewrote into
+    generic MultiLayer(relu flag) + LayerOutput dataclasses (own
+    design, better than spec — A compares against a real no-ReLU
+    run). Review rounds: post-ReLU L1 not stored → fixed; check()
+    dropped → restored; then ReLU on LAST layer too — BK "couldn't
+    find any bug" → traced loop → fixed with `i + 1 != layers`.
+    Check B first compared with-vs-without (False) → fixed to −0.01.
+    Final run pasted: all check() True; A True; B True. Asked twice
+    "why this check?" — answered with his own last-layer bug.
+    Nits: bare python3 (×3), Matrix alias used as constructor.
 - 2026-11-10 (day 12, ~3h30 with a break): 1b BANKED; NNFS-2 build
     run; NNFS-3 opened. Pace: far behind (Nov 10 line = 8+8.5).
     Re-tests: (a) Law 2 PASS ("once, after the dot product" — both
