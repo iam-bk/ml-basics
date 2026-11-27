@@ -81,6 +81,12 @@ machine → exercises. Book lessons:
  here (m + 2Δw + Δb → lr(x²+1)=1; BK derives, never handed).
  NNFS-7  Ch 8 (162-175): gradients/partials, chain rule. CREDIT:
  L6 law (slope_w carries x; slope_b never sees x).
+ [NNFS-6+7 PASSED 2026-11-27 = ROADMAP 1.4 — chain rule by nudging
+ only (formula route "6u" confused BK; dropped). w→pred→error chain:
+ s1 = pred/w = input x (2), s2 = error/pred (−8 at w=3, +8 at w=7),
+ s1·s2 = whole (−16/+16). nnfs_lesson5.py Neuron class: slope_1,
+ slope_2, restore w → −15.996 / 16.004 ✓. Multi-input: slope_wi =
+ xi·s2 (−16, −40) ✓. Analytic rules deferred to 1.5]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -94,6 +100,33 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-11-27 close — 1.4 passed; Nov 26 recorded)
+
+RESUME HERE (supersedes all blocks below):
+1. Nit first (2 min): nnfs_lesson4.py run() — witnesses loss≈1.03
+   (abs<0.01) and acc==2/3, PASS/FAIL prints. Predicted both PASS.
+2. ROADMAP 1.5 BACKPROP. Bridge from BK's own build: slope_w =
+   input × s2; s2 shared by all weights into one neuron (blame ∝
+   input). Now get s1/s2 from RULES, not nudges: w·x → x, +b → 1,
+   (p−y)² → 2(p−y) (check vs his s2 = −8 at p=6), ReLU → 1/0. Then a
+   whole layer at once (dot with inputs), then back through ReLU,
+   then softmax+CE (gradient = probs − one_hot). Use nudging
+   (his Neuron.slope pattern) as the gradient check every step.
+   Optional: add `whole` print beside s1*s2 in nnfs_lesson5.py run().
+3. Sessions/week 4 → Dec 24 holds; 1.4 took 2 sessions.
+TEACHING NOTE (Nov 26–27): BK asked to RESET the lesson 3× when a
+second idea (slope formulas 6u, u² → 2u) was mixed into the first.
+What worked: one idea per message, his own numbers in a before/after/
+moved table, a real-world chain (rice: $/kg × ₹/$), a knob example
+with a WHY (which way to turn w). Introduce ONE rule at a time, each
+verified by nudging in his code. Avoid abstract u/x/y machines.
+WATCH: still drops the last part of multi-part questions (×4 today:
+sign meaning, product, direction). Divides by the wrong "moved"
+(s2 = error/w instead of error/pred) — each slope divides by its OWN
+machine's input. Pastes output now ✓. Note: both lesson files are
+gitignored (.gitignore `/*` + typo `!/neura-network/`) — only
+progress.md is tracked.
 
 ## Resume point (2026-11-25 close — 1.2 + 1.3 passed; standard changed)
 
@@ -439,6 +472,25 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-11-27 (day 19, ~2h): 1.4 PASSED. Lesson restarted from the
+    bottom (BK: "still didn't understand the foundations"). Steps:
+    why slopes (knob w, x=2, target 10: w 3→3.001 error 16→15.984,
+    turn up ✓), slope = −16 ✓ (sign meaning dropped), w=7 → +16.004
+    computed unprompted ✓; chain inside it: s1=2, s2=−8, 2×−8=−16 ✓;
+    asked where 2 comes from (= input x). w=7 s2 first ✗ (÷ w moved
+    → 16, 2×16=32) → ✓ 8. Build: Neuron class (dataclass input), bugs
+    found by BK on prompts: nudged x not w, after=whole(h), w not
+    restored (×2) → final run s1 2.0, s2 −7.998/8.002, s −15.996/
+    16.004 ✓ matches prediction. Why split when (L(w+h)−L(w))/h works?
+    → cost per weight vs one backward pass, exact vs approx. Multi-
+    input check −16/−40 ✓ (direction dropped). Witness nit carried.
+- 2026-11-26 (day 18, ~1h40, recorded 2026-11-27 — no /end-learning):
+    1.4 opened with y=3·(2x+1)². u=3.002 ✓; 3·3.002 (dropped square) ✗,
+    3.002²=9.004 ✗; slopes 18/36 ✓ after division prompts; product ✓.
+    BK reset the lesson twice; rice chain ($2/kg × ₹80) ✓ 6$/480₹;
+    5x→u+4 table: 10.005 ✗ then 5/1 ✓. Lost in analytic rules
+    (6u, hardcoding, output vs slope). numeric_slope() written ✓.
+    Ended mid-reset (nudge-only plan).
 - 2026-11-25 (day 17, ~1h05): 1.2 + 1.3 PASSED; STANDARD CHANGED.
     Gap 5 days. Re-plan Q (sessions/week) asked ×3, unanswered.
     Cold re-tests: Law 3 — part 1 ok, part 2 "independently" again;
