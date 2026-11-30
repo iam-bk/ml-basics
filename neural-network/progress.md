@@ -87,6 +87,13 @@ machine → exercises. Book lessons:
  s1·s2 = whole (−16/+16). nnfs_lesson5.py Neuron class: slope_1,
  slope_2, restore w → −15.996 / 16.004 ✓. Multi-input: slope_wi =
  xi·s2 (−16, −40) ✓. Analytic rules deferred to 1.5]
+ NNFS-8 / ROADMAP 1.5 IN PROGRESS. Part 1 DONE 2026-11-30: one-neuron
+ backprop — rules s2 = 2(p−y), slope_w = x·s2, slope_b = s2 (verified
+ vs his nudges −8/+8, −16/+16); gradient check (abs(rule−nudge) <
+ margin) PASS for w and b; train() with rule slopes, stop check before
+ update: lr 0.1 → 1 update, lr 0.01 → 40 steps. Rebuilt from scratch
+ twice; 2nd rebuild bug (rule missing −y → 24 vs −16) found by BK via
+ decomposing the wrong number. Next: layer/batch in numpy]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -100,6 +107,27 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-11-30 close — 1.5 part 1: one-neuron backprop done)
+
+RESUME HERE (supersedes all blocks below):
+1. Warm-up (1 q, unanswered Nov 30): lr=0.1 landed w 4.6/b 0.8, lr=0.01
+   w 4.574/b 0.787 — both predict ≈10. Why two different right
+   answers? (L6 valley floor: 2w+b=10 is a LINE.) Quick, then move on.
+2. 1.5 part 2: a LAYER at once with numpy. Same rules, many weights:
+   one neuron, 3 inputs → slope_wi = xi·s2 (did −16/−40 by hand Nov 27)
+   → vector form dw = x·s2, db = s2; then batch (rows) → average over
+   samples; then 2+ neurons (dw = X.T @ dvalues shape walk). Gradient
+   check each step with BK's nudge pattern (nnfs_lesson5.py Neuron).
+   Then back through ReLU (rule 1/0), then softmax+CE (probs − one_hot).
+3. Pace: Phase 1 due Dec 24; 1.5 + 1.6 + 1.7 + MNIST build left, ~3.5
+   weeks. 1.5 is the big one — keep one idea per message.
+Files: nnfs_lesson5.py = Nov 30 from-scratch rewrite (final, all PASS);
+_v1 (Nov 27 chain demo), _v2 (Nov 30 first build) kept as backups.
+WATCH: predictions still skipped before runs (×3 today — ask for the
+number explicitly and wait). "Done"/"Check" without paste (I ran it).
+Recurring confusion = OUTPUT vs SLOPE (square vs 2×, "b already in
+predict"); answer with the gradient check numbers — it convinced him.
 
 ## Resume point (2026-11-27 close — 1.4 passed; Nov 26 recorded)
 
@@ -472,6 +500,23 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-11-30 (day 20, ~4h incl. breaks): 1.4 witnesses nit closed;
+    1.5 part 1 (one-neuron backprop) DONE. Nit: loss witness first
+    `c_loss+0.01<=1.03` (FAIL on good loss) → `loss−c_loss` (blind to
+    too-high) → swapped (blind to too-low) → abs() ✓. Rules: s2 =
+    2(p−y) checked −8/+8 ✓; questions: square vs 2× (output vs slope;
+    tile + miss=5 nudge → 10 ✓), sign kept in slope but not error ✓,
+    "why 2 not 5" (we choose the error formula, slope follows) ✓.
+    slope_w by rule −16/16 ✓ (first stopped at s2). b: s1_b = 1 ✓
+    ("just adds"); slope_b −8 ✓; direction "add −8" ✗ → b −= lr·slope.
+    Update by hand: 3 − (−1.6) first → 2.54 ✗ (minus-negative) → 4.6,
+    0.8, pred 10 ✓. Builds: v1 file → slope_b_nudge watched the rule
+    not the error (gave 2) → fixed; gradient check explained (rule =
+    training, nudge = checker). Fresh build: slope_w_rule missing x
+    ("predict already has x") → convinced by check −8 vs −16 → fixed;
+    train never applied slopes → fixed; lr 0.01 → 40 steps. Second
+    fresh rebuild (his request): rule missing −y → 24 → found ✓.
+    Predictions skipped ×3. Valley-floor question unanswered.
 - 2026-11-27 (day 19, ~2h): 1.4 PASSED. Lesson restarted from the
     bottom (BK: "still didn't understand the foundations"). Steps:
     why slopes (knob w, x=2, target 10: w 3→3.001 error 16→15.984,
