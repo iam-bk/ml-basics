@@ -93,7 +93,12 @@ machine → exercises. Book lessons:
  margin) PASS for w and b; train() with rule slopes, stop check before
  update: lr 0.1 → 1 update, lr 0.01 → 40 steps. Rebuilt from scratch
  twice; 2nd rebuild bug (rule missing −y → 24 vs −16) found by BK via
- decomposing the wrong number. Next: layer/batch in numpy]
+ decomposing the wrong number. Part 2a DONE 2026-12-01: one neuron,
+ 3 inputs, vector form — valley floor (gutter, many bottoms) ✓; s1 =
+ xi via nudge (8.005, "moves by input×h") ✓; slopes −8/−20/−4/−4 ✓;
+ update by hand → 9.24 ✓ (after lr-arithmetic slips); nnfs_lesson6.py
+ numpy Neuron: np.dot predict, per-weight nudge loop, np.all gradient
+ check PASS, trains lr 0.01 → stops step 5 (predicted ✓). Next: batch]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -107,6 +112,28 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-01 close — 1.5 part 2a: vector neuron done)
+
+RESUME HERE (supersedes all blocks below):
+1. 1.5 part 2b: BATCH. Same 3-input neuron, now several samples (rows
+   of X, one y each). Teach one idea per message: each row gets its own
+   s2 → its own dw row; batch dw = AVERAGE over rows (link: L7 MSE).
+   By hand first with 2 rows, then numpy (X @ w for all predictions;
+   dw = X.T @ s2 / n — shape walk before the formula). Extend
+   nnfs_lesson6.py (copy to nnfs_lesson7.py); gradient check per weight.
+2. Then 2+ neurons (dw = X.T @ dvalues), back through ReLU (1/0), then
+   softmax+CE (probs − one_hot).
+3. Pace: Phase 1 due Dec 24; part 2b–2e + 1.6 + 1.7 + MNIST left.
+Files: nnfs_lesson6.py = Dec 1 vector Neuron (final, all PASS, lr 0.01,
+stops step 5). Visual: claude.ai/artifact/NXDYAisrbHGk5U95dmqZXN
+(parabola vs gutter, b slider) — BK asked "show the shapes"; it landed.
+WATCH: predictions skipped ×3 again (lr 0.01 run, after float fix,
+"a numpy array" too vague) — ask for NUMBERS and wait. Decimal ×0.01
+slips (0.8, 0.02) and order of ops ((1−0.01)×−8) — check arithmetic
+steps one at a time. "Okay got it" without an answer → ask for numbers.
+Watch numpy gotchas he hit: int array truncation (1.001→1, 0.999→0),
+np.allclose = "≈ value" not "< margin" (used twice: check + stop).
 
 ## Resume point (2026-11-30 close — 1.5 part 1: one-neuron backprop done)
 
@@ -500,6 +527,24 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-01 (day 21, hour-1 track; ~13:26–16:00 with a gap): warm-up
+    valley floor: w=5 → b=0 ✓; BK added unprompted: big lr overshoots,
+    may never land (lr 1000) ✓ — proven live later (lr 0.1 on x=[2,5,1]
+    → error ×27/step). Asked "valley = parabola bottom?" → one knob =
+    parabola, two knobs = gutter; asked to SEE shapes → artifact; "there
+    are many bottoms" ✓. 3-input neuron: p=8, s2=−4 ✓; asked to expand
+    s1/s2 (re-taught as two machines on his numbers); w2 nudge → 8.005,
+    "moves by input × h" ✓; slopes −8/−20/−4/−4 ✓. Update: first added
+    h (0.001) to every knob ✗ (nudge ≠ update); (1−0.01)×−8 ✗ order of
+    ops; 0.01×8=0.8 ✗, 20×0.01=0.02 ✗ → fixed each; 9.24 closer ✓.
+    x*−4 → "−8,−10,−4" ✗ (slip). nnfs_lesson6.py bugs found by
+    pointed questions: predict = w*x (3 numbers, no b) → np.dot + b;
+    nudge moved all weights → per-i loop; int array (w=[1,1,1]) →
+    nudge 0, reset truncated weights to 0 (error 100, crash) — needed
+    the gap-equals-rule arithmetic shown; np.allclose(gap, 0.1) → np.all
+    (gap < margin) (didn't know np.all — told); stop used allclose too;
+    global y → self.inp.y. Final: PASS/PASS, stops step 5, err 0.0017,
+    predicted ✓. Verdict: part 2a done (with help on numpy dtype/np.all).
 - 2026-11-30 (day 20, ~4h incl. breaks): 1.4 witnesses nit closed;
     1.5 part 1 (one-neuron backprop) DONE. Nit: loss witness first
     `c_loss+0.01<=1.03` (FAIL on good loss) → `loss−c_loss` (blind to
