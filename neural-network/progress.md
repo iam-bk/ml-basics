@@ -98,7 +98,12 @@ machine → exercises. Book lessons:
  xi via nudge (8.005, "moves by input×h") ✓; slopes −8/−20/−4/−4 ✓;
  update by hand → 9.24 ✓ (after lr-arithmetic slips); nnfs_lesson6.py
  numpy Neuron: np.dot predict, per-weight nudge loop, np.all gradient
- check PASS, trains lr 0.01 → stops step 5 (predicted ✓). Next: batch]
+ check PASS, trains lr 0.01 → stops step 5 (predicted ✓). Part 2b
+ DONE 2026-12-02: batch — 2 rows by hand (row 2 p=3, s2=4 after two −y
+ slips; slopes 4/8/0/4 after 2×0×2=2 slip; average [−2,−6,−2], db=0 =
+ rows cancel ✓); numpy X@w → [8,3], s2 [−4,4], X*s2_col table, mean
+ axis=0 ✓; nnfs_lesson7.py batch Neuron: gradient check PASS/PASS,
+ lr 0.01 stops step 702; fit check row 2 → 1.09 ✓. Next: 2+ neurons]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -112,6 +117,29 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-02 close — 1.5 part 2b: batch done)
+
+RESUME HERE (supersedes all blocks below):
+1. 1.5 part 2c: a LAYER — 2+ neurons on the same batch. Weights become
+   a matrix W (inputs × neurons, so X @ W, no .T — samples-first);
+   each neuron gets its own s2 column → dvalues (samples × neurons);
+   dW = X.T @ dvalues / n. Bridge: today's table X*s2_col summed/
+   averaged down rows IS X.T @ s2 / n — show that equality first with
+   his numbers ([−2,−6,−2]) before going to 2 neurons. Shape walk
+   (2×3).T @ (2×2) → 3×2 = W's shape. Gradient check per weight.
+2. Then back through ReLU (rule 1/0), then softmax+CE (probs − one_hot).
+3. Pace: Phase 1 due Dec 24; 2c–2e + 1.6 + 1.7 + MNIST left.
+Files: nnfs_lesson7.py = Dec 2 batch Neuron (final, PASS, 702 steps;
+post_init global-w nit fixed).
+WATCH: predictions skipped again (asked for 2 before run — never given;
+asked again after crash). −y forgotten twice in s2 (2×3; then used
+row 1's y). Shape intuition weak: thought X@w returns X unchanged
+("weights are 1"); w @ X order; np.reshape(X.shape[0],1) reshaped the
+number not s2; .T on 1-D (asked — taught: no-op). Good: asked "why
+hardcode 2?" unprompted → reshape(-1,1) taught. "Why 702 vs 5 steps"
+not answered alone ("two inputs") → taught: rows pull opposite, average
+shrinks slope (20 → 6), compromise = many small steps.
 
 ## Resume point (2026-12-01 close — 1.5 part 2a: vector neuron done)
 
@@ -527,6 +555,22 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-02 (day 22, hour-1 track; ~13:24–16:40 with a gap): 1.5 part
+    2b batch DONE (with help on numpy shapes). By hand: row 2 p=3 ✓,
+    s2 = 2×3 ✗ (no −y) → used y=10 ✗ → 4 ✓; slopes 4/8/0/4 with
+    2×0×2=2 ✗ → 0; batch average [−2,−6,−2] + db 0 ✓ (no brackets);
+    "what happens to b" → "not sure" → b−lr·0 = 0 ✓ → "row 1 up, row 2
+    down, neutralizes" ✓. numpy: asked if w needs transpose (good
+    NNFS-2 instinct; 1-D no); X@w "identical, weights are 1" ✗ → [8,3]
+    ✓; p−y subtracted 1 from both ✗ → [−4,4] ✓; X*s2_col table ✓;
+    dw ✓. Build nnfs_lesson7.py from scratch (asked for inputs only):
+    w@X shape crash → X@w; X*(flat s2) broadcast crash → "didn't
+    understand" → 4-line pseudo split (hint L3); .T on 1-D (taught
+    no-op); "why hardcode 2?" ✓ → reshape(-1,1)/X.shape[0];
+    np.reshape(X.shape[0],1) bug → s2.reshape ✓. Gradient check
+    PASSED/PASSED, 702 steps. Why 702 vs 5: not answered → taught
+    (opposing rows shrink averaged slope). Row 2 fit 1.09 ✓.
+    post_init global w/y nit fixed. Predictions: none given.
 - 2026-12-01 (day 21, hour-1 track; ~13:26–16:00 with a gap): warm-up
     valley floor: w=5 → b=0 ✓; BK added unprompted: big lr overshoots,
     may never land (lr 1000) ✓ — proven live later (lr 0.1 on x=[2,5,1]
