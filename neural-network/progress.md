@@ -103,7 +103,14 @@ machine → exercises. Book lessons:
  slips; slopes 4/8/0/4 after 2×0×2=2 slip; average [−2,−6,−2], db=0 =
  rows cancel ✓); numpy X@w → [8,3], s2 [−4,4], X*s2_col table, mean
  axis=0 ✓; nnfs_lesson7.py batch Neuron: gradient check PASS/PASS,
- lr 0.01 stops step 702; fit check row 2 → 1.09 ✓. Next: 2+ neurons]
+ lr 0.01 stops step 702; fit check row 2 → 1.09 ✓. Part 2c DONE
+ 2026-12-03: a LAYER (2 neurons) — X.T @ s2 / n == table-average
+ ([−2,−6,−2]) ✓; X@W (2×2) [[8,7],[3,2]] (shape/dot slips fixed);
+ dvalues [[−4,4],[4,0]] ✓; dW (3,2) = W's shape ✓, col B [4,10,2]
+ (20/2=5 slip); db [0,2] (halved matrix first). nnfs_lesson8.py Layer
+ (rewritten from scratch at BK's request): gradient check PASS/PASS
+ all 6 W + 2 b, 711 steps; column A ≈ lesson 7 → neurons in a layer
+ train independently (taught). Next: 2 layers + ReLU]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -117,6 +124,34 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-03 close — 1.5 part 2c: layer done)
+
+RESUME HERE (supersedes all blocks below):
+1. 1.5 part 2d: TWO layers, ReLU between. Bridge from today's last
+   point: neurons interact only when a next layer reads their outputs.
+   Order, one idea per message, by hand first on tiny numbers:
+   a) forward: X → L1 (X@W1+b1) → ReLU → L2 → error vs Y;
+   b) backward through L2 is today's Layer (dW2 = A1.T @ dvalues2 / n,
+      A1 = ReLU output plays the role of X);
+   c) NEW: pass blame back to L1's outputs: dA1 = dvalues2 @ W2.T
+      (shape walk: (n,k2)@(k2,k1) → (n,k1)); this is where neurons mix;
+   d) through ReLU: multiply by 1 where L1's raw output > 0, else 0;
+   e) then L1's dW1 = X.T @ dZ1 / n — the same Layer rule again.
+   Gradient check every weight in both layers (his nudge loop).
+2. Then softmax+CE (probs − one_hot) → 1.5 done → 1.6.
+3. Pace: Phase 1 due Dec 24; 2d–2e + 1.6 + 1.7 + MNIST left.
+Files: nnfs_lesson8.py = Dec 3 Layer (final, PASS, 711 steps);
+nnfs_lesson8_v1.py = first attempt, kept as backup.
+WATCH: "Completed" without paste (I ran it with uv — `uv run --with
+numpy python <file>` works from Claude's shell). No predictions again.
+Shapes still shaky: thought X was (3,2), guessed W@X.T then X.T@W
+(teach "which size cancels"); dot = products without the sum (×2
+this week); halved every entry instead of mean down columns; error
+axis (axis=0 vs 1) needed numbers shown. Good: asked "what is n —
+samples or neurons?"; designed Neuron→Layer→Network picture himself
+(neuron = column, not object — taught); W nudge saved-and-restored
+cleanly; found bias nudge bug after one question.
 
 ## Resume point (2026-12-02 close — 1.5 part 2b: batch done)
 
@@ -555,6 +590,22 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-03 (day 23, hour-1 track; ~14:05–18:17 with gaps): 1.5 part
+    2c LAYER DONE (with help on shapes/axes). X.T ✓ (shape implied);
+    X.T@s2/2 = [−2,−6,−2] ✓ = yesterday's table average. X@W shape:
+    said X is (3,2), result (3,3) ✗ → taught (a,b)@(b,c)→(a,c);
+    "each row is a neuron" ✗ (row = sample); col B dot gave products
+    [0,5,2] ✗ → 7, 2 ✓. dvalues whole matrix ✓. dW shape (3,2) ✓
+    (didn't name W — told). Col B [4,5,2] ✗ (20/2) → [4,10,2]. "What
+    is d?" → taught notation. db: halved every entry ✗ → column mean
+    [0,2] ✓. Build v1: W@X.T, then X.T@W, global W, slopes in lesson-6
+    form → BK asked to erase and rethink ("network of layers of
+    neurons") → reset (v1 kept); neuron = column taught. v2: rules ✓;
+    error mean axis=0 → array ✗ → "still confused" → numbers shown →
+    sum(axis=0) (coincidence n=k) → axis=1 ✓; bias nudge rebound loop
+    var ✗ → self.b[i] ✓; restore bias−h ✗ → fixed. PASS/PASS, 711
+    steps. "Completed" without paste (ran it myself). Why col A ≈
+    lesson 7: "same lr, input, weights" = half → taught independence.
 - 2026-12-02 (day 22, hour-1 track; ~13:24–16:40 with a gap): 1.5 part
     2b batch DONE (with help on numpy shapes). By hand: row 2 p=3 ✓,
     s2 = 2×3 ✗ (no −y) → used y=10 ✗ → 4 ✓; slopes 4/8/0/4 with
