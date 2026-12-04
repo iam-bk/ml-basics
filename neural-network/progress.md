@@ -110,7 +110,13 @@ machine → exercises. Book lessons:
  (20/2=5 slip); db [0,2] (halved matrix first). nnfs_lesson8.py Layer
  (rewritten from scratch at BK's request): gradient check PASS/PASS
  all 6 W + 2 b, 711 steps; column A ≈ lesson 7 → neurons in a layer
- train independently (taught). Next: 2 layers + ReLU]
+ train independently (taught). Part 2d BY HAND 2026-12-04: X(2×3)
+ →W1[[1,−1],[1,0],[1,−2]]→Z1 [[8,−4],[3,−1]] ✓→ReLU A1 [[8,0],[3,0]]
+ ✓→W2[[1],[1]]→Z2 [[8],[3]] ✓→error 4 (1st: squared the sum ✗);
+ dvalues2 [[−4],[4]] ✓; dW2 [[−10],[0]] (pairing + sign slips);
+ dA1 = dvalues2@W2.T [[−4,−4],[4,4]] ✓; mask [[1,0],[1,0]] ✓; dZ1
+ [[−4,0],[4,0]] ✓; dW1 [[−2,0],[−6,0],[−2,0]] ✓ (= lesson 7 col).
+ Dead neuron 2 understood. Code it next: nnfs_lesson9.py]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -124,6 +130,37 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-04 close — 1.5 part 2d: by hand done)
+
+RESUME HERE (supersedes all blocks below):
+1. Warm-up (1 q): shape rule retest, NEW numbers (e.g. X (32,10),
+   L1 20 neurons, L2 4 → W1, A1, W2 shapes). Dec 4: W1 written (16,4)
+   ✗ and "4 = layers" ✗ before (4,16)/(8,16) ✓.
+2. 1.5 part 2d IN CODE: nnfs_lesson9.py, two layers + ReLU, same tiny
+   numbers as by hand — X [[2,5,1],[1,2,0]], W1 [[1,−1],[1,0],[1,−2]],
+   b1 [0,0], W2 [[1],[1]], b2 [0], Y [[10],[1]]. Expected (his own
+   hand results): Z1 [[8,−4],[3,−1]], A1 [[8,0],[3,0]], Z2 [[8],[3]],
+   error 4, dW2 [[−10],[0]], dW1 [[−2,0],[−6,0],[−2,0]]; db1, db2 not
+   done by hand yet (column means of dZ1 / dvalues2) — ask him to
+   predict them before running. Gradient check EVERY weight in both
+   layers with his nudge loop, then train. Let him design the structure
+   (reuse Layer? separate ReLU?) — ask, don't tell.
+   Expect: neuron 2 is dead at start (Z1 col 2 negative both rows) →
+   its W1 column never moves. Ask him to predict that before training.
+3. Then softmax+CE (probs − one_hot) → 1.5 done → 1.6. Phase 1 due
+   Dec 24.
+Names taught Dec 4: dSomething = slope of ERROR w.r.t. Something; same
+shape as Something; negative → nudge up lowers error. "Blame" = the d
+being passed back (dvalues2 → dA1 → dZ1). Per-sample d's (no /n) until
+the dW step.
+WATCH: predictions skipped ×3 ("why is dW2[1] 0" asked 3 times before
+answered); "Got it" without numbers; sign slips (−32+12 = 20; 3×−4 for
+3×4; 1−3 for 3−1); squared the sum of gaps instead of summing squares;
+dA1 sign read backwards ("error up" for −4); "nudge by 4" (it's h; the
+error moves 4h); applied mask by row then multiplied Z1 by mask.
+Good: every matmul written as multiply-AND-sum today; W2.T reasoned
+via inner numbers (after numbers asked); dead-neuron "why" correct.
 
 ## Resume point (2026-12-03 close — 1.5 part 2c: layer done)
 
@@ -590,6 +627,21 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-04 (day 24, hour-1 track; 12:06–13:04): warm-up shape rule
+    (X (8,4), 16 then 3 neurons): W1 (16,4) ✗ → (4,16) ✓; "4 = layers"
+    ✗ → taught 4 = features in; L1 out 8×16 ✓, W2 (16,3) ✓. 1.5 part
+    2d BY HAND, full forward + backward on tiny numbers: Z1 ✓, ReLU ✓,
+    Z2 ✓ (shape 2×1), error 16/2 ✗ (squared the summed gaps) → 4 ✓;
+    dvalues2 ✓; dW2: 3×−4 pairing ✗, −20 → 20 sign ✗ → [[−10],[0]] ✓;
+    why 0 → answered on 3rd ask ✓ (neuron 2 output 0). dA1: nudge gave
+    s1 = W2[0] = 1 ✓; asked what "blame" means → s2/dvalues; table
+    [[−4,−4],[4,4]] ✓; W2.T shape: wrote (1,1) ✗ → (1,2), (2,2) ✓.
+    ReLU slope by nudge 1/0 ✓; mask: multiplied Z1 + row-wise ✗ →
+    [[1,0],[1,0]] ✓; dZ1 ✓; dW1 6 numbers ✓ (prediction skipped; why
+    col 2 = 0 ✓ after ask). Naming Q&A: d = slope of error w.r.t. X
+    (he had dW2 reversed); dA1[0][0] = −4 read as "error up" ✗ → shown
+    3.996 vs 4; +4 case direction ✓, "nudge by 4" → it's h, error 4h.
+    Not built in code yet → next session.
 - 2026-12-03 (day 23, hour-1 track; ~14:05–18:17 with gaps): 1.5 part
     2c LAYER DONE (with help on shapes/axes). X.T ✓ (shape implied);
     X.T@s2/2 = [−2,−6,−2] ✓ = yesterday's table average. X@W shape:
