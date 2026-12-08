@@ -116,7 +116,11 @@ machine → exercises. Book lessons:
  dvalues2 [[−4],[4]] ✓; dW2 [[−10],[0]] (pairing + sign slips);
  dA1 = dvalues2@W2.T [[−4,−4],[4,4]] ✓; mask [[1,0],[1,0]] ✓; dZ1
  [[−4,0],[4,0]] ✓; dW1 [[−2,0],[−6,0],[−2,0]] ✓ (= lesson 7 col).
- Dead neuron 2 understood. Code it next: nnfs_lesson9.py]
+ Dead neuron 2 understood. Code 2026-12-08: nnfs_lesson9.py Layer
+ (forward saves X, Z; relu → A; mask = Z>0; backward(dvalues) → dW,
+ db (axis=0), returns dvalues@W.T) + NeuralNetwork (forward loop,
+ backward loop last→first, Y only in network). All 6 hand values
+ match; db2 [0], db1 [0,0] predicted ✓. Gradient check + train next]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -130,6 +134,40 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-08 close — 1.5 part 2d: forward + backward in code)
+
+RESUME HERE (supersedes all blocks below):
+1. nnfs_lesson9.py GRADIENT CHECK: nudge each of W1's 6, W2's 2, b1's 2,
+   b2's 1 by h, rerun network forward, (err_new − err)/h, compare with
+   layer.dW / layer.db (his Dec 3 nested save-nudge-restore loop, now
+   per layer inside the network). Ask him to predict which entries are
+   0 (dead neuron 2 column of W1, W2[1], all biases here) BEFORE run.
+   Nit: Layer.error() calls predict() again (fine); forward loop picks
+   prev_layer.A; backward prints stale vars (fixed?). Last dA (2×3,
+   blame on X) unused — fine.
+2. Then TRAIN: update every layer (W −= lr·dW, b −= lr·db), stop at
+   error ≤ 0.005 / max_steps. Ask him to predict: does neuron 2's W1
+   column ever move? (No — dead at start for both rows.)
+3. Then softmax+CE (probs − one_hot) → 1.5 done → 1.6. Phase 1 due
+   Dec 24.
+Shapes (Dec 8 warm-up): (32,10)/20/4 failed twice — put 32 (samples)
+in W1/W2, accepted (32,10)@(32,20) without the inner check; re-taught
+via "one neuron = one column of 10 weights, reused for every sample";
+then NEW numbers (50,6)/12/3 → W1 (6,12), A1 (50,12), W2 (12,3),
+output (50,3) all ✓ with inner checks. Re-test once more next session
+cold (1 q).
+WATCH: predictions — db1 asked 5×, db2 2× before answered; "done" /
+"check now" without numbers. Axis again: db mean axis=1 ✗ → 0. Mask
+from blame (np.maximum(dA1,0)) ✗, then from L2.Z ✗ → L1.Z ✓ (taught:
+blame crosses L1's ReLU, before/after picture). Global Y twice. Double
+2 (db = 2·dvalues) caught in words before coding. Thought training
+goes layer-by-layer forward (slope+update per layer) → taught forward
+all → one error → backward last-first → update all. Asked why middle
+layer has no Y → taught (labels only for final output). Good:
+generalised backward into an N-layer loop himself; asked "why mean for
+db" (answered: s1=1, one shared knob, average opinions); NeuralNetwork
+holding a list of layers was his design.
 
 ## Resume point (2026-12-04 close — 1.5 part 2d: by hand done)
 
@@ -627,6 +665,19 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-08 (day 25, hour-1 track; 10:56–13:26): warm-up shapes ✗✗
+    then ✓ on new numbers (see resume). Q: "12 features → 3 weights, a
+    loss?" → outputs per sample, features merged on purpose. Design:
+    NeuralNetwork of Layers ✓; "train L1 first then freeze?" /
+    "slope+update per layer going forward" ✗ → forward-all, backward
+    last-first, update-all taught; middle layer has no Y → blame dA.
+    nnfs_lesson9.py forward: passed X instead of inputX (crash, fixed
+    after one question); error sum no axis → 8 (fixed axis=1 → 4 ✓);
+    global Y → self.Y. Backward: backward(Y) ✗ → backward(dvalues)
+    design; dW2 ✓; db no mean ✗ → axis=1 ✗ → axis=0 ✓; return
+    dvalues@W.T (asked what it means → Dec 4 table); mask from dA1 ✗,
+    from L2.Z ✗, from L1.Z ✓; generalised to N-layer backward loop ✓.
+    All hand values matched; db2 [0], db1 [0,0] predicted ✓ (late).
 - 2026-12-04 (day 24, hour-1 track; 12:06–13:04): warm-up shape rule
     (X (8,4), 16 then 3 neurons): W1 (16,4) ✗ → (4,16) ✓; "4 = layers"
     ✗ → taught 4 = features in; L1 out 8×16 ✓, W2 (16,3) ✓. 1.5 part
