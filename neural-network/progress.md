@@ -120,7 +120,10 @@ machine → exercises. Book lessons:
  (forward saves X, Z; relu → A; mask = Z>0; backward(dvalues) → dW,
  db (axis=0), returns dvalues@W.T) + NeuralNetwork (forward loop,
  backward loop last→first, Y only in network). All 6 hand values
- match; db2 [0], db1 [0,0] predicted ✓. Gradient check + train next]
+ match; db2 [0], db1 [0,0] predicted ✓. 2026-12-11: rebuilt from
+ scratch TWICE (v2 = Dec 4 data; final = new 3×2 data, 3+2 neurons):
+ Layer/ReLU/Network + gradient_check (save-nudge-forward-restore, per
+ layer, np.all(abs<0.1)) → PASS all W and b, both datasets. Train next]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -134,6 +137,41 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-11 close — 1.5 part 2d: gradient check PASS)
+
+RESUME HERE (supersedes all blocks below):
+1. TRAIN in nnfs_lesson9.py (current file = new data: X (3,2), W1 (2,3),
+   W2 (3,2), Y (3,2); error 7.4117, all PASS). Add Network.train(X, lr,
+   max_steps): forward → backward → every layer W −= lr·dW, b −= lr·db;
+   stop at error ≤ 0.005 or max_steps. Predict first: steps? final
+   error? Then switch to Dec 4 data (nnfs_lesson9_v2.py has it) and ask:
+   does neuron 2's W1 column ever move? (No: off for both samples →
+   zero slope forever; "dying ReLU".) Run and confirm.
+2. Then softmax+CE (probs − one_hot) → 1.5 done → 1.6. Phase 1 due
+   Dec 24 (tight: 1.5 end, 1.6, 1.7, MNIST left).
+Files: nnfs_lesson9.py (final, new data, PASS); nnfs_lesson9_v2.py
+(Dec 11 first rebuild, Dec 4 data, PASS); nnfs_lesson9_v1.py (Dec 8).
+Shape re-test (cold, Dec 11): X (64,5)/8/2 → W1 (5,8), A1 (64,8), W2
+(8,2), out (64,2) ✓ PASS. Next day asked "2 neurons or 3?" for W1
+(2,3) → answered rows = 2 features after one question. Keep one
+shape item in warm-ups for a few more sessions.
+WATCH: predictions skipped again (zero-slopes on new data, shapes);
+same slips re-appeared in the 2nd rebuild after being fixed in the 1st:
+error = (Z−Y)**2 matrix (×2), relu.backward(dvalues) instead of
+dinputs (×2), stored self.dinputs but no return (×2), global W/X/Y,
+dW/dinputs formulas swapped (W.T@dvalues), forgot b restore in nudge.
+Double-2 (dW = 2·X·dvalues) and db axis=1 again → re-taught: "axis =
+the dimension that disappears", M=[[1,2],[3,4]] → axis0 [2,3] / axis1
+[1.5,3.5] → axis=0 ✓. Confused dvalues (about output Z) vs dinputs
+(about input) and "blame" → retired "blame"; table: dvalues in,
+dW/db/dinputs out. Thought next layer's input is Z (it's A). Thought
+gradient check updates weights → taught check = measure + restore,
+train = update. Understood why b nudge gives h (0.001) not 0 (h²/h).
+Good: summarised foundations himself (w·x+b → slope sign → layer →
+network); designed ReLU attached per layer; collected nudges into a
+matrix + one np.all compare (his idea); asked to rebuild from scratch
+to own it.
 
 ## Resume point (2026-12-08 close — 1.5 part 2d: forward + backward in code)
 
@@ -665,6 +703,15 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-11 (day 26, hour-1 track; 13:06–17:27, long): cold shape
+    re-test PASS. Gradient-check concepts (why restore; nudge lives
+    outside forward/backward; call network forward). Reset file at his
+    request → rebuilt Layer/ReLU/Network from method-name skeleton;
+    many slips (see resume WATCH), all fixed with pointed questions.
+    Gradient check PASS (all W, b) on Dec 4 data — nudges −1.997/
+    −5.986/−1.999/−9.964, zeros, b 0.001 (h²/h, explained). Reset
+    again → rebuilt on NEW data (3 samples, 2 feat, 3+2 neurons):
+    error 7.4117 (verified by hand) and PASS ×4. Training not started.
 - 2026-12-08 (day 25, hour-1 track; 10:56–13:26): warm-up shapes ✗✗
     then ✓ on new numbers (see resume). Q: "12 features → 3 weights, a
     loss?" → outputs per sample, features merged on purpose. Design:
