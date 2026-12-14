@@ -123,7 +123,13 @@ machine → exercises. Book lessons:
  match; db2 [0], db1 [0,0] predicted ✓. 2026-12-11: rebuilt from
  scratch TWICE (v2 = Dec 4 data; final = new 3×2 data, 3+2 neurons):
  Layer/ReLU/Network + gradient_check (save-nudge-forward-restore, per
- layer, np.all(abs<0.1)) → PASS all W and b, both datasets. Train next]
+ layer, np.all(abs<0.1)) → PASS all W and b, both datasets. 2026-12-12:
+ rebuilt nnfs_lesson9.py with train() (148 steps, err 0.00495); Dec 4
+ dying-ReLU confirmed (145 steps, neuron 2 untouched); built Softmax+CE
+ in nnfs_lesson10.py (GRADIENT CHECK PASSED, 508 steps, err 0.00499).
+ 2026-12-14: cold shape PASS; why Softmax + why CE vs MSE PASSED; rebuilt
+ nnfs_lesson10.py cold on new 4×3→4→3 data → GRADIENT CHECK PASSED, 246
+ steps, err 0.00498. PASSED 2026-12-14 = ROADMAP 1.5]
  NNFS-8  Ch 9 (176-244): BACKPROPAGATION. No credit. His Value
  chain (a*b+c) is the on-ramp.
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
@@ -137,6 +143,36 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-14 close — 1.5 PASSED; 1.6 Optimizers opened)
+
+RESUME HERE (supersedes all blocks below):
+1. Quick 1-question warm-up on Unit 1.6 intro: what are the TWO ideas
+   combined inside Adam? (Dec 14 got per-weight adaptive lr ✓, missed
+   Momentum.)
+2. UNIT 1.6 OPTIMIZERS (NNFS-9) in code (extend nnfs_lesson10.py into
+   nnfs_lesson11.py, extracting an Optimizer class so Layer/Network stay
+   unchanged):
+   a) SGD with learning-rate decay: lr_t = lr / (1 + decay * step).
+   b) SGD with Momentum: v = beta * v - lr * dW; W += v (by hand on 3
+      steps first so zig-zag cancellation + speed-up click).
+   c) Adam: momentum (m) + per-weight squared-slope cache (v) + bias
+      correction; race plain SGD vs Momentum vs Adam on the same network
+      and compare step counts (predict first!).
+3. Then Unit 1.7 (train/val/test, overfitting, dropout/L2 concepts) →
+   Phase 1 MNIST build. Phase 1 checkpoint: Dec 24 (10 days left: 1.6,
+   1.7, MNIST build).
+Files: nnfs_lesson10.py (final cold rebuild, 4×3→4→3 data, PASS, 246
+steps, err 0.00498); nnfs_lesson10_v1.py (Dec 12 3×2→3→3, PASS, 508
+steps); nnfs_lesson9.py (Dec 12 rebuild + train, PASS, 148/145 steps);
+nnfs_lesson9_v3.py (Dec 11 backup); network_input.py.
+Shapes: cold PASS first try Dec 14 ((10,4)/6/3 → (4,6)/(10,6)/(6,3)/(10,3)).
+WATCH: still skips predictions before runs (nnfs_lesson10.py ×2); forgot
+`self.Y` / `np.sum(clipped * Y, axis=1)` in cold cross_entropy rebuild
+(fixed via 2-row trace); `n = self.W.shape[0]` instead of `X.shape[0]`
+in cold Layer.backward (fixed). Good: honest flags on Softmax/CE *why*
+and cross_entropy steps; asked target-shape derivation of `X.T @ dvalues`;
+rebuilt both lesson 9 and lesson 10 completely from scratch with PASS.
 
 ## Resume point (2026-12-11 close — 1.5 part 2d: gradient check PASS)
 
@@ -703,6 +739,32 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-14 (day 28, hour-1 track; 12:27–13:42): UNIT 1.5 PASSED; 1.6
+    opened. Cold shape warm-up (10,4)/6/3 → (4,6)/(10,6)/(6,3)/(10,3)
+    PASS first try. Why Softmax PASS (Row A 79% vs Row B 37% — classes
+    compete for 100% budget). Why Cross-Entropy vs MSE PASS (3-student
+    table: MSE flattens at cap, CE keeps punishing confident mistakes).
+    Unit 1.5 closing Qs (why Z climbs to +5; why Layer/ReLU backward
+    unchanged): honest "not sure" → taught via softmax([1,0,0])=[.58,.21,.21]
+    and chain-rule modularity → both clicked. Cold rebuild of
+    nnfs_lesson10.py on new 4×3→4→3 data (v1 backed up): fixed 5 bugs
+    (n=W.shape[0], zNorm/sum, missing Y in CE & Network init, unprinted
+    check; then -log(clipped)-Y → np.sum(clipped*Y, axis=1)); anchored
+    X.T@dvalues via target-shape rule. Run: GRADIENT CHECK PASSED, 246
+    steps, err 0.00498. Unit 1.6 intro (5 min): SGD, LR decay, Momentum,
+    Adam; Adam check got per-weight lr ✓, missed Momentum.
+- 2026-12-12 (day 27, hour-1 track; 12:43–14:39, unclosed): shapes took
+    3 tries (sample count leaked into W2, then 9 read as 5). Rebuilt
+    nnfs_lesson9.py from scratch (v3 backed up) with train() — zero math
+    bugs; fixed `i` overwritten by layer loop (Steps 2→148, err 0.00495,
+    predictions ✓). Dec 4 dying-ReLU test: predicted neuron 2 moves (✗)
+    and converges (✓); run confirmed 145 steps, neuron 2 W1/b1/W2
+    untouched; explained ReLU 0/mask (said dot vs element-wise). Built
+    Softmax+CE in nnfs_lesson10.py (fixed axis 0→1, clipped*sum(Y)→
+    sum(clipped*Y, axis=1), old regression data in network_input.py) →
+    GRADIENT CHECK PASSED, 508 steps, err 0.00499 (ran pre-prediction).
+    Honest flag: fuzzy on *why* Softmax & CE; anchored one-hot Y and
+    X/Y column independence before pause.
 - 2026-12-11 (day 26, hour-1 track; 13:06–17:27, long): cold shape
     re-test PASS. Gradient-check concepts (why restore; nudge lives
     outside forward/backward; call network forward). Reset file at his
