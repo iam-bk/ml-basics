@@ -144,6 +144,34 @@ machine → exercises. Book lessons:
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
 
+## Resume point (2026-12-15 close — 1.6 SGD+Decay+Momentum done; Adam next)
+
+RESUME HERE (supersedes all blocks below):
+1. UNIT 1.6c ADAM — start with the unanswered 3-part check from Dec 15:
+   Weight A gets slope 10.0, Weight B gets slope 0.01:
+   (1) 10.0 / sqrt(10.0²) = ?  (2) 0.01 / sqrt(0.01²) = ?
+   (3) Why add + eps (1e-7) in the denominator?
+2. Build `OptimizerAdam(lr=0.01, decay=0.0, beta1=0.9, beta2=0.999,
+   eps=1e-7)` in nnfs_lesson11.py (same interface: pre_update,
+   update_params, post_update), then race all three on `.copy()` of the
+   exact same starting weights: plain SGD vs SGD+Momentum vs Adam.
+   PREDICT step counts BEFORE running!
+3. Quick Unit 1.6 closing check (when to use decay / momentum / Adam) →
+   Unit 1.6 PASS → Unit 1.7 (train/val/test, overfitting, dropout/L2
+   concepts) → Phase 1 MNIST build (checkpoint Dec 24 — 9 days left).
+Files: nnfs_lesson11.py (OptimizerSGD with decay=0.01 + momentum=0.9,
+Gradient Check PASSED, 15 steps vs 246 plain SGD, err 0.00410).
+WATCH: prediction skipped before running nnfs_lesson11.py (still a
+standing habit gap); sign slip `-0.1 * (-10) = -1` on Momentum step 2;
+placed `update_params()` inside `forward()` initially (fixed → in
+`train()` after `backward()`); retyping Layer/Network from memory
+re-introduced old slips (`X+W`, `dW`/`dinputs` swapped, `db axis=1`,
+`np.exp(zExp)`, missing `inputX` threading, `backward` 0→last, `dim[0]`),
+all fixed after pointers. Good: intentionally retyped from memory to
+verify understanding; nailed LR decay calc (`0.025`) first try; nailed
+Adam's 2 ideas cold at warm-up; asked sharp clarifying questions on
+`beta` vs `v` and why `W = W + v`.
+
 ## Resume point (2026-12-14 close — 1.5 PASSED; 1.6 Optimizers opened)
 
 RESUME HERE (supersedes all blocks below):
@@ -739,6 +767,18 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-15 (day 29, hour-1 track; 13:09–17:08 with gaps): 1.6 SGD +
+    LR decay + Momentum DONE; Adam opened. Warm-up (Adam's 2 ideas):
+    PASS (per-weight lr + Momentum). LR decay hand calc `0.1/(1+0.01*300)`
+    → `0.025` PASS. Momentum by hand (zig-zag +10/-10): step 1 `-1.0` ✓,
+    step 2 sign slip (`-0.1*-10 = -1`) → fixed `+0.1` ✓. Built
+    `OptimizerSGD` in `nnfs_lesson11.py` (retyped full file from scratch;
+    fixed `-`→`/`, `hasattr`, `+`→`*`, moved optimizer calls from
+    `forward()` to `train()` after `backward()`, plus retype typos in
+    Layer/Network). Run (`lr=0.1, decay=0.01, momentum=0.9`): Gradient
+    Check PASSED, 15 steps (down from 246 plain SGD — 16× faster!), err
+    0.00410 (ran before sending prediction). Adam formula introduced;
+    3-part check queued for next session.
 - 2026-12-14 (day 28, hour-1 track; 12:27–13:42): UNIT 1.5 PASSED; 1.6
     opened. Cold shape warm-up (10,4)/6/3 → (4,6)/(10,6)/(6,3)/(10,3)
     PASS first try. Why Softmax PASS (Row A 79% vs Row B 37% — classes
