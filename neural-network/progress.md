@@ -135,6 +135,12 @@ machine → exercises. Book lessons:
  NNFS-8.5 CAPSTONE (later track, Karpathy): Value + backward() on
  lesson8.py's Value; operator-obeys-owner preview (day 7) lands here.
  NNFS-9  Ch 10 (245-318): optimizers SGD→momentum→RMSProp→Adam, decay.
+ [PASSED 2026-12-17 = ROADMAP 1.6 — LR decay (0.025) & Momentum zig-zag
+ by hand; `OptimizerSGD` (15 steps vs 246 plain SGD) in nnfs_lesson11.py;
+ Adam built in modular `adam_optimizer.py` (with `optimizer.py` ABC +
+ `base.py`) → Gradient Check PASSED, 9 steps, err 0.00310 (27× vs SGD);
+ closing check Q1 (square kills sign, sqrt restores scale) & Q2 (modular
+ optimizer contract) both PASS]
  NNFS-10 Ch 11-13 (319-332): train/val/test.
  NNFS-11 Ch 14-15 (333-385): L1/L2 regularization, dropout.
  NNFS-12 Ch 16 (386-420): binary logistic regression (sigmoid, BCE).
@@ -143,6 +149,38 @@ machine → exercises. Book lessons:
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-17 close — 1.6 PASSED; 1.7 Generalization next)
+
+RESUME HERE (supersedes all blocks below):
+1. UNIT 1.7 GENERALIZATION (NNFS-10, NNFS-11 skimmed — fast conceptual
+   pass, 1 session):
+   a) Train / validation / test split: why test set is locked away until
+      the end, and what validation is for (picking lr, hidden size, when
+      to stop).
+   b) Overfitting vs. underfitting: reading train-loss vs. val-loss curves
+      (train keeps dropping while val climbs = memorizing noise).
+   c) Regularization concepts only: L2 weight penalty (shrinks huge
+      weights) and Dropout (randomly silences hidden neurons during
+      training so the net can't rely on one brittle path; off at test).
+   d) Quick Unit 1.7 gate (diagnose 2 train/val curves + explain why test
+      set can't be used to tune `lr`) → Unit 1.7 PASS.
+2. PHASE 1 BUILD: **MNIST Digit Recognizer** in pure numpy (no PyTorch)
+   using BK's own modular `Layer`, `ReLU`, `Network`, `AdamOptimizer`
+   (`base.py`, `optimizer.py`, `adam_optimizer.py`):
+   - Add mini-batches + train/val/test split + accuracy + confusion check
+     (which digits it confuses most) + README with one-command run &
+     numbers. Phase 1 checkpoint: Dec 24 (7 days left — right on track!).
+Files: `optimizer.py` (ABC), `base.py` (Layer, ReLU, Network),
+`adam_optimizer.py` (AdamOptimizer, 9 steps, err 0.00310, PASS),
+`nnfs_lesson11.py` (OptimizerSGD, 15 steps).
+WATCH: still runs before sending prediction (adam race run pre-prediction);
+squared `dW**2` on `Wm`/`bm` during rewrite (caught & fixed: only `Wv`/
+`bv` squares); read `1 - beta1**t` as `t - 0.9` before testing `t=100`
+(caught himself by plugging numbers!). Good: insisted on understanding
+every piece before coding ("our goal is not building, it is to understand
+the foundations"); cleanly refactored into `optimizer.py`/`base.py`/
+`adam_optimizer.py` on his own; nailed both closing gate questions cold.
 
 ## Resume point (2026-12-15 close — 1.6 SGD+Decay+Momentum done; Adam next)
 
@@ -767,6 +805,19 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-17 (day 30, hour-1 track; 12:09–14:36): UNIT 1.6 PASSED. Adam
+    3-part check PASS (`10/10=1`, `0.01/0.01=1`, `+eps` avoids `inf/NaN`).
+    Deep foundation walk-through at BK's request: steep vs. flat weights,
+    `Wm`/`Wv` memories vs. `beta1`/`beta2` knobs, `1 - beta1**t` exponent
+    (caught `t-0.9` slip via `t=100` check), Step-1 hand calc (`W1=0.0,
+    W2=0.99` SGD ✓; fixed `1-0.999=0.001`), pure-direction `m/sqrt(v)`
+    intuition. Refactored into `optimizer.py` (ABC), `base.py`, and
+    `adam_optimizer.py`; rewrote `AdamOptimizer` once, fixed `zeros_like`,
+    `layer.` attrs, `**2` on `Wv`/`bv` only, and circular type-hint import.
+    Run (`lr=0.1, beta1=0.9, beta2=0.999`): Gradient Check PASSED, 9 steps
+    (vs. 246 SGD, 15 Momentum — 27× speedup!), err 0.00310 (ran before
+    sending prediction). Closing check Q1 (square/sqrt) & Q2 (optimizer
+    modularity) both PASS. Next: Unit 1.7 (Generalization), then MNIST.
 - 2026-12-15 (day 29, hour-1 track; 13:09–17:08 with gaps): 1.6 SGD +
     LR decay + Momentum DONE; Adam opened. Warm-up (Adam's 2 ideas):
     PASS (per-weight lr + Momentum). LR decay hand calc `0.1/(1+0.01*300)`
