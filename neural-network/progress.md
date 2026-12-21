@@ -143,12 +143,48 @@ machine → exercises. Book lessons:
  optimizer contract) both PASS]
  NNFS-10 Ch 11-13 (319-332): train/val/test.
  NNFS-11 Ch 14-15 (333-385): L1/L2 regularization, dropout.
+ [ROADMAP 1.7 IN PROGRESS — Q1 underfitting/overfitting fixes PASS
+ 2026-12-21, live MNIST curve reading PASS 2026-12-21, dropout-off-at-test
+ PASS 2026-12-18; Q2 (why tuning on x_test biases test score) NOT YET —
+ 1-line check left before 1.7 passes]
  NNFS-12 Ch 16 (386-420): binary logistic regression (sigmoid, BCE).
  NNFS-13 Ch 17 (421-472): regression. CREDIT: L7 is the embryo.
  NNFS-14 Ch 18 (473-530): Model object.
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-21 close — MNIST 97.75% test acc done!; 1.7 Q2 + README + Exit Test left)
+
+RESUME HERE (supersedes all blocks below):
+1. Quick 1-question Unit 1.7 closing check (Q2, cold): why can't you trust
+   the test score if you tuned `lr` / layer sizes 15 times on `x_test` and
+   kept the winner? (Pass = *your selection* cherry-picked whichever run
+   got lucky on those test images, so `x_test` is no longer unseen — NOT
+   "the model memorized it".) PASS → Unit 1.7 PASSES.
+2. Finish Phase 1 MNIST build documentation (ROADMAP Rule 3): add a short
+   `README.md` beside `mnist_train.py` with one-command run
+   (`python3 mnist_train.py`), results (`97.75%` test accuracy on 10k
+   unseen digits, top confused pairs `5→3` (12), `9→4` (11), `6→0` (10)),
+   and limits (2-layer MLP flattens 2D pixels, sensitive to shifts/rotations).
+3. PHASE 1 EXIT TEST (ROADMAP line 52 — checkpoint Dec 24, 3 days away!):
+   write a small MLP with backprop in NumPy from memory and explain the
+   shape of every gradient (`dvalues`, `dW`, `db`, `dinputs`). PASS → Phase 1
+   COMPLETE → open Phase 2 (micrograd `Value` autograd)!
+Files: `mnist_train.py` (MnistModel rebuilt from scratch, 784→128→10,
+He init, Adam lr=0.001, 10 epochs batch 128, 99.54% train / 97.71% val /
+**97.75% test** on 10k unseen digits, 10×10 confusion matrix printed),
+`mnist_train_v1.py` (Dec 18 backup), `data/mnist.npz`, `base.py` (updated
+with `forward(X, Y)`, `accuracy(Y)`, `clipped`), `adam_optimizer.py`
+(parentheses fixed Dec 18).
+WATCH: Q2 (why test-set tuning biases the score) failed twice ("model
+memorized it" / "not sure") — keep the 1-line "cherry-picking lucky run
+on the final exam" framing crisp. `np.eye(arr.shape[0])` vs `np.eye(10)`
+(samples vs classes) caught before running; `x_test`/`y_train` roles
+clarified (`x` = images, `y` = answer key). Good: **sent predictions
+before running twice today!** (HUGE habit win!); rebuilt `MnistModel`
+cleanly from scratch; nailed confusion matrix Row 9 reading (`970` right,
+`4` top mistake); **97.75% pure-NumPy MNIST test accuracy!**
 
 ## Resume point (2026-12-17 close — 1.6 PASSED; 1.7 Generalization next)
 
@@ -805,6 +841,32 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-21 (day 32, hour-1 track; 12:06–13:35): MNIST BUILD RUNS AT
+    **97.75% TEST ACCURACY**; Unit 1.7 Q1 PASS, Q2 still not yet. Cold
+    re-test Q1 (underfitting 58%/56% → train longer / add layers): PASS
+    (noted "more data" is for overfitting, not underfitting). Q2 (why
+    tuning on test set breaks it): NOT YET ("model memorized it", then
+    "not sure"). Cleared & rebuilt `mnist_train.py` from scratch (v1
+    backed up): anchored `x`=images/`y`=labels, fixed `np.eye(10)[arr]`
+    (caught 20GB `np.eye(50000)` bug), Adam `lr=0.001/decay=0.0`,
+    `len(layers)`, loss×100 nit. **Sent predictions before running**
+    (`<20–30%` random, `~80%` 10-epoch val; `0, 3` top confusion). Run
+    (10 epochs, batch 128, 784→128→10): Train 99.54% (loss 0.0215),
+    Val 97.71% (loss 0.0784) — live curve reading PASS ("generalizing
+    well"). Unlocked `x_test` once + `10×10` confusion matrix: **9,775 /
+    10,000 = 97.75% test accuracy**; top mistakes `5→3` (12), `9→4` (11),
+    `6→0` (10). Row-9 grid reading check (`970` right, `4` top mistake)
+    PASS. Next: Unit 1.7 Q2 + MNIST `README.md` + Phase 1 Exit Test.
+- 2026-12-18 (day 31, hour-1 track; 12:51–14:43, unclosed): fixed
+    `(1 - beta1) * dW` parentheses in rewritten `adam_optimizer.py`.
+    Unit 1.7 Generalization taught (train/val/test, underfitting vs
+    overfitting, L2 & dropout concepts; dropout-off-at-test PASS). Gate:
+    Run A/B diagnosis & Run B fix PASS; Run A (underfitting) fix NOT YET
+    (said more data, then penalty/dropout); Q2 (test-set tuning) NOT YET.
+    Downloaded `data/mnist.npz`, updated `base.py` (`forward(X, Y)`,
+    `accuracy`, `clipped`), started `mnist_train.py` (zero-weight symmetry
+    PASS; fixed `W2` and `b1`/`b2` shapes; anchored reshape, `/255`,
+    `np.eye(10)[y]`, He init).
 - 2026-12-17 (day 30, hour-1 track; 12:09–14:36): UNIT 1.6 PASSED. Adam
     3-part check PASS (`10/10=1`, `0.01/0.01=1`, `+eps` avoids `inf/NaN`).
     Deep foundation walk-through at BK's request: steep vs. flat weights,
