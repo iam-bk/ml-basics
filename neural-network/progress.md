@@ -143,16 +143,30 @@ machine → exercises. Book lessons:
  optimizer contract) both PASS]
  NNFS-10 Ch 11-13 (319-332): train/val/test.
  NNFS-11 Ch 14-15 (333-385): L1/L2 regularization, dropout.
- [ROADMAP 1.7 IN PROGRESS — Q1 underfitting/overfitting fixes PASS
- 2026-12-21, live MNIST curve reading PASS 2026-12-21, dropout-off-at-test
- PASS 2026-12-18; Q2 (why tuning on x_test biases test score) NOT YET —
- 1-line check left before 1.7 passes]
+  [ROADMAP 1.7 PASSED 2026-12-28 — Q1 fixes + curve reading PASS Dec 21,
+  dropout-off-at-test PASS Dec 18; Q2 PASS Dec 28 on hidden-width example:
+  chose validation and explained that the test winner could just be lucky.]
  NNFS-12 Ch 16 (386-420): binary logistic regression (sigmoid, BCE).
  NNFS-13 Ch 17 (421-472): regression. CREDIT: L7 is the embryo.
  NNFS-14 Ch 18 (473-530): Model object.
  NNFS-15 Ch 19-22 (531-658): spiral dataset, evaluation, save/load,
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
+
+## Resume point (2026-12-28 close — 1.7 passed; MNIST README + Phase 1 exit test left)
+
+RESUME HERE (supersedes all blocks below):
+1. Finish `book/README.md` beside `mnist_train.py` (draft in chat only).
+   Start with the unanswered output activation question, then label
+   preprocessing, loss and limitations. BK writes the README: architecture,
+   split, preprocessing, training settings, one-command demo, results and
+   limits. Review grayscale vs RGB, `python3` spelling and 7→2, not 7→4.
+   Latest run: 9,767/10,000 (97.67%), 233 errors; 8→3 (12), 7→2 (11),
+   9→3 and 9→4 (10 each). Don't mix numbers from different runs.
+2. Phase 1 exit test NOT REACHED: small NumPy MLP with backprop from
+   memory; explain dvalues, dW, db, dinputs shapes for each layer. Get
+   predictions BEFORE each run, then compare pasted output. Phase 2 after
+   README + exit pass. No repeat of 1.7 Q2.
 
 ## Resume point (2026-12-21 close — MNIST 97.75% test acc done!; 1.7 Q2 + README + Exit Test left)
 
@@ -841,6 +855,30 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-28 (day 33, hour 1): **1.7 PASS; MNIST rebuild runs at 97.67%.**
+    Q2 cold NOT YET (“blind ranking”); freezing weights missed selection,
+    faint pencil example described distribution shift. After teaching,
+    new 64/128/256 example PASS: width is tunable, choose on validation;
+    BK independently named luck on test images as the risk. Q1 and dropout
+    already passed. Overfitting PASS (memorizing); why no validation
+    updates unanswered verbally, forward-only evaluation correct in code.
+    Rebuilt `book/mnist_train.py` (Dec 21 backup `mnist_train_v2.py`)
+    using existing Network and Adam. One-hot initially NOT YET (matmul,
+    reversed lookup, prediction vs target, column index vs ordinal);
+    hand matrix and indexing PASS after practice. W1/W2 inner dimensions
+    and positive-input ReLU PASS; rand vs randn taught, He init fixed.
+    Fixed empty range, slices and method owners. Batch count NOT YET:
+    missed final 80 twice (391 steps/epoch, 3,910 total taught). Practise
+    partial batches next time they arise. Runs before predictions again.
+    Accuracy vs confidence initially NOT YET (quoted probabilities);
+    cat/dog example worked. PASS: gains in correct-class probability
+    elsewhere can offset one extra error (97.56→97.55%, loss fell).
+    First 97.64% run: 9,764 correct vs 236 wrong after correction.
+    Matrix shape/indices and direction initially NOT YET (sample axis,
+    row totals vs cells); PASS implementation and reading: argmax per
+    row, integer counts, found 7→2 and both tied 9 errors independently
+    after prompted 8→3. Shape similarity explanation PASS. Latest diagonal
+    9,767. README in progress; exit test not reached.
 - 2026-12-21 (day 32, hour-1 track; 12:06–13:35): MNIST BUILD RUNS AT
     **97.75% TEST ACCURACY**; Unit 1.7 Q1 PASS, Q2 still not yet. Cold
     re-test Q1 (underfitting 58%/56% → train longer / add layers): PASS
