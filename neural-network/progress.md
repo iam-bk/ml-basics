@@ -153,6 +153,31 @@ machine → exercises. Book lessons:
  predict.
  (later track, unchanged) makemore arc; attention, nanoGPT.
 
+ Phase 1 build COMPLETE 2026-12-29: MNIST 97.67%, `book/README.md` saved
+ from BK's draft. Phase 1 exit IN PROGRESS, paused for derivative review.
+
+## Resume point (2026-12-29 close — slope by hand, then backprop)
+
+RESUME HERE (supersedes older blocks): BK requested a slow restart from
+fundamentals. One small question per turn, keyboard notation `delta_Z`.
+1. Resume the unanswered valley exercise: X=4, b=-5, Y=5, Z=X*W+b,
+   A=ReLU(Z), loss=(A-Y)^2. W goes 2 → 2.5, loss goes 4 → 0.
+   Ask first: “What is delta_W?” Then signed delta_loss, then average
+   slope delta_loss/delta_W. Contrast interval slope with a local
+   derivative using smaller nudges. Keep output changes separate from loss.
+2. Rebuild dZ, dW, db, dinputs from scalar examples, then ReLU and dense
+   layers. Re-test Q2/Q3 cold after review, then the NumPy build. Revisit
+   partial batches with new numbers when batching comes up.
+
+Phase 1 exit gate (32 samples, 6 features → 8 ReLU → 3 softmax, CE):
+- Q1 forward shapes PASS: all nine right, explained inputs and neurons.
+- Q2 gradient shapes NOT YET: 7/8; db1 given as (3,) instead of (8,);
+  matrix operations not explained.
+- Q3 backprop formulas NOT YET: gave 2*X*(Z-Y) for dinputs, then
+  probs-Y and a forward expression; mixed MSE weight slope, logits
+  gradient and input gradient. Remaining formulas not attempted.
+- MLP from memory and run NOT REACHED. Predict before running.
+
 ## Resume point (2026-12-28 close — 1.7 passed; MNIST README + Phase 1 exit test left)
 
 RESUME HERE (supersedes all blocks below):
@@ -855,6 +880,22 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-29 (day 34, hour 1): MNIST README saved; exit Q1 PASS, Q2/Q3
+    NOT YET (see gate above). Partial-batch re-test NOT YET: 10,000/64
+    gave 156 full and 16 left but omitted the partial batch from total.
+    Softmax recall and one-hot name NOT YET cold; after teaching picked
+    digit 1 at 75% and encoded 5 correctly. CE choice, lower loss for
+    higher correct-class probability and distribution shift PASS.
+    Paused exit test at BK's request. Mixed Z with loss and delta_Z with
+    dZ. Taxi slope PASS after per-unit vs total and 40/2 slips. For
+    X=2,W=3,b=1,Y=5, nudges h=0.1: db≈4.1 after correcting subtraction,
+    dW≈8.4 and dinputs≈12.9 PASS; explained all three multipliers and
+    identified h as reason for approximation. Squared-error dZ recall
+    NOT YET cold; after teaching distinguished loss 16 vs dZ 8, loss 4
+    vs dZ -4 and chose correct descent directions. Watch copying old
+    Y/X, gap vs slope, 4.0401-4 vs dividing by h. BK requested another
+    slow reset: X/W/b changes PASS, ReLU inactive vs active PASS,
+    loss valley PASS (W=2,2.5,3 → losses 4,0,4). Stopped before slope.
 - 2026-12-28 (day 33, hour 1): **1.7 PASS; MNIST rebuild runs at 97.67%.**
     Q2 cold NOT YET (“blind ranking”); freezing weights missed selection,
     faint pencil example described distribution shift. After teaching,
