@@ -156,14 +156,15 @@ machine → exercises. Book lessons:
  Phase 1 build COMPLETE 2026-12-29: MNIST 97.67%, `book/README.md` saved
  from BK's draft. Phase 1 exit IN PROGRESS, paused for derivative review.
 
-## Resume point (2026-12-29 close — slope by hand, then backprop)
+## Resume point (2026-12-29, day 35 close — average slope, then backprop)
 
 RESUME HERE (supersedes older blocks): BK requested a slow restart from
 fundamentals. One small question per turn, keyboard notation `delta_Z`.
 1. Resume the unanswered valley exercise: X=4, b=-5, Y=5, Z=X*W+b,
    A=ReLU(Z), loss=(A-Y)^2. W goes 2 → 2.5, loss goes 4 → 0.
-   Ask first: “What is delta_W?” Then signed delta_loss, then average
-   slope delta_loss/delta_W. Contrast interval slope with a local
+   PASS: delta_W = 0.5 and delta_loss = -4. Average slope IN PROGRESS.
+   Ask first: “What is the average slope, delta_loss / delta_W?”
+   Then contrast interval slope with a local
    derivative using smaller nudges. Keep output changes separate from loss.
 2. Rebuild dZ, dW, db, dinputs from scalar examples, then ReLU and dense
    layers. Re-test Q2/Q3 cold after review, then the NumPy build. Revisit
@@ -880,6 +881,9 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-29 (day 35, short follow-up): Signed changes PASS. BK computed
+    delta_W = 2.5 - 2 = 0.5 and delta_loss = -4 without prompting on sign.
+    Stopped before answering the average slope question. No gate re-tests.
 - 2026-12-29 (day 34, hour 1): MNIST README saved; exit Q1 PASS, Q2/Q3
     NOT YET (see gate above). Partial-batch re-test NOT YET: 10,000/64
     gave 156 full and 16 left but omitted the partial batch from total.
