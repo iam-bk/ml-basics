@@ -156,6 +156,55 @@ machine → exercises. Book lessons:
  Phase 1 build COMPLETE 2026-12-29: MNIST 97.67%, `book/README.md` saved
  from BK's draft. Phase 1 exit IN PROGRESS, paused for derivative review.
 
+## Resume point (2026-12-30, day 36 close — locating the endpoint)
+
+RESUME HERE (supersedes older blocks). Use BK's plain English terms and
+ask one small question per turn. Keep the one-hour limit.
+
+1. Start with the unfinished question. “Weight moved from 2 to 2.5.
+   The original loss was 4 and the Change in Loss was −4. What is the
+   new loss, and where does that put you on the parabola?” No hints.
+   Same example throughout, X = 4, b = −5, Y = 5, ReLU and squared loss.
+   BK answered “left side, −8” using the interval slope as a position.
+2. Revisit the difference between a point, Average Slope over a step
+   and the derivative at one point. With fresh numbers, check signed
+   subtraction, when to multiply by Change in Weight, and why a slope's
+   sign determines the direction for lowering loss. Use the valley picture.
+3. Then resume scalar dZ, dW, db and dinputs, ReLU and dense layers.
+   Re-test the Phase 1 questions cold after review. Keep partial-batch
+   counting for batching and softmax and one-hot recall for classification.
+
+Phase 1 exit gate unchanged today (32 samples, 6 features → 8 ReLU → 3 softmax, CE).
+
+| Check | Status | Evidence |
+|---|---|---|
+| Q1 forward shapes | PASS | All nine shapes and their meaning explained on Dec 29 |
+| Q2 gradient shapes | NOT YET | db1 given as (3,) instead of (8,). Operations unexplained |
+| Q3 backprop formulas | NOT YET | Mixed up input, weight and logits gradients. Other formulas unattempted |
+| NumPy MLP from memory and run | NOT REACHED | Predict before running and explain each gradient shape |
+
+Day 36 derivative review
+
+- Q1–Q6 PASS. At W = 2 and 2.5, computed Z, A and loss, then signed
+  changes (+0.5, +2, +2, −4) and average slope −8. At W = 2.1,
+  found loss 2.56, change −1.44 and average slope −14.4.
+- Q7–Q9 explanation NOT YET. Guessed −15 for the smaller nudge.
+  Identified the steeper interval and drops of 1.44 and 0.16, but
+  couldn't explain equal weight steps or why squaring matters.
+  Corrected 9² from 90 to 81 and 100 − 81 to 19 after prompting.
+- Q10 PASS at W = 2.01 with Z = A = 3.04 and loss 3.8416.
+  Q11–Q12 NOT YET. Dropped the minus in 3.8416 − 4, giving +15.84.
+  The approach to the local slope −16 was shown by the coach.
+- Q13–Q14 NOT YET. Both directions correct. Confused slope sign with
+  being below target, then repeated the update rule without the reason.
+  Wrote 6 × (−0.01) as −0.006. Needed help adding the change to 9.
+- Q15 paused. Applied a 0.001 step to an already given loss change of
+  −2. BK explained the extra multiplication and connected the familiar
+  nudge formula to “Change in Loss” (numerator) and “Change in Weight”
+  (h). PASS on both average slope equations in words, 6 × 2 = 12 and
+  −8 × 0.5 = −4. Asked how Y affects loss. Coach contrasted two targets.
+  Independent choice of formula and the endpoint question remain open.
+
 ## Resume point (2026-12-29, day 35 close — average slope, then backprop)
 
 RESUME HERE (supersedes older blocks): BK requested a slow restart from
@@ -881,6 +930,9 @@ MENTOR DISCIPLINE (day 7: mentor error ×1 — "frames" jargon unanchored,
    (recalled numbers → chain rebuild).
 
 ## Log
+- 2026-12-30 (day 36, hour 1). Average slope calculation and
+    rearrangement PASS. Smaller nudges, sign reasoning and final position
+    NOT YET. Resume at the endpoint question above. No exit gate re-tests.
 - 2026-12-29 (day 35, short follow-up): Signed changes PASS. BK computed
     delta_W = 2.5 - 2 = 0.5 and delta_loss = -4 without prompting on sign.
     Stopped before answering the average slope question. No gate re-tests.
